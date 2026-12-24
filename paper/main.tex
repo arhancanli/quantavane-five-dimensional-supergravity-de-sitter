@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\sm}{\mathfrak}\newcommand{\so}{\mathfrak{so}}\newcommand{\slv}{\mathfrak{sl}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\la}{\lambda}\newcommand{\vp}{\varpi}\newcommand{\D}{\mathcal D}\newcommand{\Rem}{\mathcal R}\newcommand{\M}[2]{[\,#1;\,#2\,]}
+\emergencystretch=1.5em
+\title{Maximal supergravity in five dimensions with gauge algebra $\so(5,1)$ or $\so(4,2)$:\\no de Sitter critical point with bounded three-form scalars}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the scalar potential $V$ of maximal supergravity in five dimensions with gauge algebra $\so(5,1)$ or $\so(4,2)$. It is a function of $42$ scalar fields. Twenty of them come from three-form (two-form doublet) fields; up to symmetries they are described by four numbers $X_1\ge X_2\ge X_3\ge|X_4|$ with $X_1\ge X_2+X_3+X_4$. We prove that $V$ has no critical point with $V>0$ and $X_1\le4$. The other scalars are not restricted. In the invariant metric of the scalar manifold in which $X$ has length $(\sum X_r^2)^{1/2}$, this covers all points at distance at most $4$ from the $22$-dimensional submanifold without three-form scalars. The proof is computer-assisted. Neighbourhoods of $X=0$ and of the ray $X=(s,s,0,0)$ and a region of large $X$ are treated by hand. The rest is covered by $18\,732$ boxes, each with a certificate that is checked in ball arithmetic. The region $X_1>4$ is open. So the paper does not show that these two theories have no de Sitter vacuum.
+\end{abstract}
+
+\section{The result}
+Maximal supergravity in five dimensions has the global symmetry $E_{6(6)}$ and $42$ scalar fields with values in $E_{6(6)}/USp(8)$. A gauging with an action is described by an embedding tensor in the $\mathbf{351}$ of $E_{6(6)}$ \cite{dWST5}. It creates a potential $V$. A \emph{critical point} is a point where the derivatives of $V$ in all $42$ directions vanish; with $V>0$ it is a de Sitter vacuum, stable or not. Only five gauge algebras allow a critical point with $V\ne0$: $\so(6)$, $\so(5,1)$, $\so(4,2)$, $\so(3,3)$ and $\sm{su}(3,1)$ \cite{Can5}. For $\so(3,3)$ and $\sm{su}(3,1)$ critical points with $V>0$ are known \cite{GRW86,DIP}. For $\so(5,1)$ and $\so(4,2)$ none is known to us.
+
+Under $SL(6)\times SL(2)\subset E_{6(6)}$ the scalars are $20$ scalars of $SL(6)/SO(6)$, $2$ of $SL(2)/SO(2)$ and $20$ others, which carry a three-form index of $SL(6)$ and a doublet index of $SL(2)$. We call the last ones the three-form scalars. Section~\ref{setup} shows: up to the symmetry group of $V$, a point of $E_{6(6)}/USp(8)$ is given by a symmetric matrix $Y$ of fixed signature and determinant and by four real numbers in the \emph{chamber}
+\begin{equation}\label{chamber}X_1\ge X_2\ge X_3\ge|X_4|,\qquad X_1\ge X_2+X_3+X_4 .\end{equation}
+\begin{theorem}\label{main}Consider maximal supergravity in five dimensions with an action and with gauge algebra $\so(5,1)$ or $\so(4,2)$. The potential on $E_{6(6)}/USp(8)$ has no critical point with $V>0$ whose three-form part $X=(X_1,\dots,X_4)$ satisfies $X_1\le4$.\end{theorem}
+
+\emph{What is bounded.} The scalar matrix in the $\mathbf{27}$ is $M=\ell^{\,t}\exp(\sum_rX_rt_r)\,\ell$, where $\ell$ contains the $22$ scalars of $SL(6)$ and $SL(2)$ and the angles of the three-form part, and $t_1,\dots,t_4$ are commuting symmetric $27\times27$ matrices with eigenvalues $1,0,-1$. So the theorem has no restriction on the first $22$ scalars or on the angles. It bounds the size of the three-form part only. Take the invariant metric $ds^2=\frac1{12}\tr(M^{-1}dM)^2$; since $\tr t_rt_s=12\,\delta_{rs}$, the distance of a point from the $22$-dimensional totally geodesic submanifold $X=0$ is $|X|=(\sum X_r^2)^{1/2}$, and (\ref{chamber}) gives $X_1\le|X|\le2X_1$. So the theorem covers every point at distance at most $4$ from this submanifold and no point at distance more than $8$. The largest eigenvalue of $\exp(\sum X_rt_r)$ is $e^{X_1+X_2}$. For comparison, the $SU(3)$-invariant anti-de Sitter point of the $SO(6)$ theory has $X=0.658\ldots\cdot(1,1,1,-1)$. The number $4$ is where our computation ends. It has no physical meaning.
+
+\subsection{What was known}
+G\"unaydin, Romans and Warner constructed the theories with gauge groups $SO(p,6-p)$ and found the point with $V>0$ of the $SO(3,3)$ theory \cite{GRW85,GRW86}. We could read only the abstracts of these papers; they may contain statements on the $20$ scalars of $SL(6)/SO(6)$ for the other groups. Without three-form scalars ($X=0$) the question has an answer in a few lines \cite{Can5}, see Section~\ref{small}. Dall'Agata, Inverso and Partipilo found all critical points whose residual symmetry contains $U(2)$, for all gaugings at once \cite{DIP}; there is none for $\so(5,1)$ and $\so(4,2)$. The points with $V>0$ for $\so(3,3)$ and $\sm{su}(3,1)$ are unstable \cite{DIP}. For $\so(6)$ many critical points are known, most of them from numerical searches \cite{KMR,BFGP}, all with $V<0$. In $6\le D\le9$ no gauging with an action has a critical point with $V>0$ \cite{Can}. In $D=4$ such points are known, for example for the gauge groups $SO(4,4)$ and $SO(5,3)$ \cite{DI}; the potentials of the theories with non-compact gauge groups were studied there by Hull and Warner \cite{HW}. Cribiori and Montella discuss constraints on five-dimensional de Sitter vacua from conjectures on quantum gravity \cite{CM}; we use no such input. We have not found Theorem~\ref{main} in the literature. The search (INSPIRE, arXiv titles of December 2026, DataCite, GitHub, on 24 December 2026) was by keywords, titles and lists of citations, and we may have missed something.
+
+\subsection{What is not shown}
+(1) The region $X_1>4$ is open. So the existence of de Sitter vacua in these two theories remains open. (2) Critical points with $V=0$ are not excluded. (3) For $\so(3,3)$ the statement is false: there is a critical point with $V>0$ at $X=0$. We use the signature of $Y$ in Proposition~\ref{one}, Lemma~\ref{G}, for $X_1=0$ in Proposition~\ref{M}, and at the end of the proof of Theorem~\ref{ray}. (4) The theory with $\sm{su}(3,1)$ has no real matrix $Y$ and is not covered. For non-semisimple gaugings $V=0$ at every critical point \cite{Can5}. (5) The theories are classical and have two derivatives.
+
+\subsection{Plan of the proof}
+Section~\ref{setup} gives $V$ as an explicit quadratic form in $Y$ with coefficients in $\cosh X_r$, $\sinh X_r$. For fixed $X$ the condition ``critical in $Y$'' is linear algebra. Section~\ref{certs} gives four ways to exclude critical points at a given $X$ for \emph{all} $Y$ at once: a set of explicit inequalities (E), positivity of one quadratic form (S), positivity of one quadratic form with side conditions (G), and an open set of large $X$ (L). Section~\ref{small} applies (E) by hand near $X=0$. Section~\ref{nearray} treats by hand the neighbourhood of the ray $X=(s,s,0,0)$, where all these certificates lose their margin. Section~\ref{cover} describes the covering of the rest.
+
+\section{The potential}\label{setup}
+\subsection{Coordinates}
+\begin{lemma}\label{real}Let the gauge algebra be $\so(p,6-p)$. Up to $E_{6(6)}$ the embedding tensor is a real invertible symmetric $6\times6$ matrix $Y$ in the component $(\mathbf{21},\mathbf1)$ of the $\mathbf{351}$ under $SL(6,\R)\times SL(2,\R)$. Its signature is $(p,6-p)$ or $(6-p,p)$.\end{lemma}
+\begin{proof}Over $\C$ the tensor is unique up to $E_6$ and a factor \cite{Can5}: it is a non-degenerate element of $(\mathbf{21},\mathbf1)$, where $\slv(2)$ is the centralizer $\sm c$ of the gauge algebra $\sm g$ in $\sm e_6$ (in $\mathbf{78}=(\mathbf{35},\mathbf1)+(\mathbf1,\mathbf3)+(\mathbf{20},\mathbf2)$ the parts $\mathbf{35}$ and $\mathbf{20}$ contain no singlet of $\so(6)$), and $\slv(6)$ is the centralizer of $\sm c$. All this is defined over $\R$. The $\mathbf{27}$ contains the vector representation $\mathbf6$ of $\sm g$ twice. For $\so(p,6-p)$ it is a real representation, so its multiplicity space is a real plane on which $\sm c$ acts faithfully, and $\sm c=\slv(2,\R)$. It is the $\slv(2)$ of a highest root, hence unique up to $E_{6(6)}$, and its centralizer is $\slv(6,\R)$. The stabilizer of $Y$ fixes the signature up to $Y\to-Y$.\end{proof}
+$V$ is a quadratic function of the embedding tensor. So $Y$ and $-Y$ have the same potential, and we may take the signature $(6-k,k)$ with $k=1$ for $\so(5,1)$ and $k=2$ for $\so(4,2)$.
+
+We label the six axes of $\R^6$ by the edges of a tetrahedron with vertices $1,2,3,4$: the axis $i\in\{2,3,4\}$ is the edge $1i$, and the axis $i'$ is the opposite edge. For a vertex $r$ let $t_r$ be the symmetric generator of $\sm e_{6(6)}$ that consists of the three-form on the three edges of the triangle opposite to $r$, times the first basis vector of the doublet, and the three-form on the three edges at $r$, times the second basis vector, with the relative sign that makes it symmetric. The four $t_r$ commute, and in the $\mathbf{27}$ each has the eigenvalues $1,0,-1$ with multiplicities $6,15,6$. This fixes each $t_r$ up to its sign. A change of two signs amounts to reflections of the axes, a change of one sign to $X_4\to-X_4$. We choose the signs such that the long roots are $2\eta_a$ with $\eta$ in (\ref{eta}).
+\begin{lemma}\label{coord}Let $Y_0$ be the matrix of the gauging. Every point of $E_{6(6)}/USp(8)$ is, up to the symmetry group of $V$, represented by a pair $(X,Y)$ with $X$ in the chamber (\ref{chamber}) and $Y=hY_0h^t$, $h\in SL(6,\R)$, and there $V=V_X(Y)$ with a quadratic form $V_X$ in $Y$ that depends only on $X$.\end{lemma}
+\begin{proof}Let $K=USp(8)$, and let $\sigma$ be conjugation with $-1\in SL(2)$. Its fixed algebra is $\sm h=\slv(6)+\slv(2)$, and it commutes with the Cartan involution, $\sm e_{6(6)}=\sm k+\sm p=\sm h+\sm q$. By Mostow's decomposition every element of $E_{6(6)}$ is $k\exp(Q)\exp(Z)$ with $k\in K$, $Q\in\sm p\cap\sm q$ (dimension $20$) and $Z\in\sm p\cap\sm h$. The algebra $(\sm k\cap\sm h)+(\sm p\cap\sm q)$ has dimension $16+20$ and is $\sm{sp}(8,\R)$, of real rank $4$. So $Q$ is conjugate under $K\cap H$ to $\frac12\sum X_rt_r$. This gives $V=V_X(hY_0h^t)$ because $V$ is $K$-invariant and $SL(2)$ acts trivially on $Y$. The restricted roots of $\sm{sp}(8,\R)$ are, up to scale, $\pm\eta_a\pm\eta_b$ and $\pm2\eta_a$ with
+\begin{equation}\label{eta}\eta=\tfrac12(X_1{+}X_2{+}X_3{-}X_4,\;X_1{+}X_2{-}X_3{+}X_4,\;X_1{-}X_2{+}X_3{+}X_4,\;X_1{-}X_2{-}X_3{-}X_4).\end{equation}
+The Weyl group permutes the $\eta_a$ and changes their signs. It is realised in $K\cap H$ and acts on $Y$ by orthogonal matrices. The Weyl chamber $\eta_1\ge\eta_2\ge\eta_3\ge\eta_4\ge0$ is (\ref{chamber}).\end{proof}
+Note $X_1=\frac12\sum\eta_a$. The map $X_4\to-X_4$ is not a symmetry, so both signs of $X_4$ occur. The distance statement in Section~1 holds because $\exp(Q)\exp(Z)$ are normal geodesics of a totally geodesic submanifold in a space of non-positive curvature.
+
+\subsection{The closed form of $V$}
+Let $c_r=\cosh X_r$, $s_r=\sinh X_r$. Write $Y=\binom{A\ \;B}{B^t\,A'}$ with $3\times3$ blocks on the axes $2,3,4$ and $2',3',4'$. The letter $l$ runs over $\{2,3,4\}$, and $\{i,j\}$ with $i<j$ are the two other elements. Put
+\[P=c_2c_3c_4,\quad\vp=s_2s_3s_4,\quad N'=s_2^2+s_3^2+s_4^2,\quad N=s_1^2+N',\quad g_l=s_i^2+s_j^2,\]
+\[y_i=A_{ii},\ y_i'=A'_{ii},\ z_i=B_{ii},\qquad a_l=A_{ij},\ a'_l=A'_{ij},\ d_l=B_{ij},\ e_l=B_{ji}.\]
+\begin{proposition}\label{pot}Up to a positive factor $V_X(Y)=c_1\,[F(A)+F(A')]+s_1F_1+s_1^2F_2+F_0$ with
+\begin{align*}
+F(A)&=P\textstyle\sum_iy_i^2+\sum_lc_l\,[(4+g_l)a_l^2-2y_iy_j],\\
+F_1&=-2\vp\textstyle\sum_iy_iy_i'-2\sum_ls_lg_l\,a_la_l'-4\sum_ls_l(z_iz_j-d_le_l),\\
+F_2&=\textstyle\sum_iz_i^2+\sum_l[c_ic_j(d_l^2+e_l^2)-2s_is_jd_le_l],\\
+F_0&=\textstyle(4+N')\sum_iz_i^2-2\sum_iy_iy_i'+\sum_l\bigl[c_ic_j(4+s_l^2)(d_l^2+e_l^2)-2s_is_js_l^2d_le_l\\
+&\qquad\textstyle-2c_ic_j(y_iy_j'+y_jy_i')-4s_is_j(z_iz_j-a_la_l')\bigr].
+\end{align*}\end{proposition}
+This is a finite computation: insert $\exp(-\frac12\sum X_rt_r)$ and $Y$ in $V=\frac1{30}M^{MN}\bigl(5\tr\Theta_M\Theta_N+\tr\Theta_MM^{-1}\Theta_N^tM\bigr)$ \cite{dWST5}. We did it with two separate programs; one of them is in the repository. The formula was then compared with the definition, with $27\times27$ matrices and random $X$, $Y$; the two agree up to rounding ($10^{-13}$), up to reflections of the six axes, which change $Y$ by an orthogonal matrix, and up to the signs of the $t_r$. That the signs fit to (\ref{chamber}) is seen at $Y=\mathbf1$: from $\prod c_r-\prod s_r=\frac14\sum_a\cosh2\eta_a$ we get $V_X(\mathbf1)=\frac32\sum_a\cosh2\eta_a-2\sum_{a<b}[\cosh(\eta_a+\eta_b)+\cosh(\eta_a-\eta_b)]-6$, which is invariant under the Weyl group, as it must be. We have no symbolic comparison, and we say so in Section~\ref{status}. Two more checks: at $X=0$ one gets the known form $V=2\tr Y^2-(\tr Y)^2$; at $Y=\mathbf1$, $X=x(1,1,1,-1)$ one gets $V=12\sinh^4x-12\sinh^2x-24$, with a critical point at $\sinh^2x=\frac12$, $V=-27$. The quotient $27/24=9/8$ is the known value for the $SU(3)$ point of the $SO(6)$ theory.
+
+\subsection{The equations}
+Let $Q=Q_X$ be the symmetric bilinear form with $Q(Y,Y)=V_X(Y)$, and $G$ the symmetric matrix with $Q(Y,Z)=\tr GZ$ for all symmetric $Z$. Let $V_r=\partial V_X/\partial X_r$ at fixed $Y$. At a critical point $V_1=\dots=V_4=0$ and $Q(Y,\xi Y+Y\xi^t)=2\tr(YG\xi)=0$ for all $\xi\in\slv(6)$. So
+\begin{equation}\label{crit}GY=YG=\la\mathbf1,\qquad V=6\la,\qquad V_1=V_2=V_3=V_4=0 .\end{equation}
+Only (\ref{crit}) is used below. For $w=\diag(w_2,w_3,w_4,w_2,w_3,w_4)$ it gives
+\begin{equation}\label{weights}Q\bigl(Y,\tfrac12(wY+Yw)\bigr)=\tr(wGY)=2\la(w_2+w_3+w_4).\end{equation}
+Write $Y=\mathsf P-\mathsf N$ with $\mathsf P,\mathsf N\ge0$, $\mathsf{PN}=0$, $\rk\mathsf N=k$. Then (\ref{crit}) gives
+\begin{equation}\label{PN}Q(Y,\mathsf P)=(6-k)\la,\qquad Q(Y,\mathsf N)=-k\la .\end{equation}
+
+\subsection{Facts about the chamber}
+Let $\Phi=s_1^3-s_1N'-2\vp$, and for $b\ge0$ let
+\[\psi=(c_1^2+b\,s_1^2)/s_1,\qquad Z=2c_1(c_1-P)+b\,(c_1^2+1+N'-2c_1P)-2\psi\vp .\]
+\begin{lemma}\label{facts}In the chamber, with $X_1>0$ in the parts that contain $1/s_1$:
+\begin{enumerate}\itemsep0pt
+\item[(a)] $|X_i+X_j|\le X_1-X_l$, $|X_i-X_j|\le X_1+X_l$, $|X_l|\le X_1$. If $X_4\ge0$, then $s_2+s_3+s_4+\vp\le s_1$ and $c_1-P\ge\sigma:=s_2s_3+s_2s_4+s_3s_4$.
+\item[(b)] $\Phi\ge0$ and $Z\ge0$.
+\item[(c)] $c_ic_j(s_1^2-s_l^2)\ge\bigl|s_is_j(s_1^2-s_l^2+2)+s_lg_l/s_1\bigr|$.
+\item[(d)] $|s_l\psi+b\,s_is_j|\le(1+b)c_1P-b\,c_ic_j$.
+\item[(e)] $c_ic_j(c_1-c_l)\,[2c_1+b(c_1-c_l)]\ge\bigl|s_is_j[2c_1^2+b(s_1^2+s_l^2)]+s_lg_l\psi\bigr|$.
+\end{enumerate}\end{lemma}
+\begin{proof}(a) The first part is (\ref{chamber}). For $X_4\ge0$ expand $\sinh(X_2+X_3+X_4)=\sum s_lc_ic_j+\vp$ and $\cosh(X_2+X_3+X_4)=P+\sum s_is_jc_l$.
+
+(b) Since $3s_1^2\ge N'$, $\Phi$ increases with $X_1$ at fixed $X_2,X_3,X_4$. By (\ref{chamber}) $X_1\ge X_2+X_3+X_4$, and at $X_1=X_2+X_3+X_4$ product formulas give $\Phi=2c_1\sinh(X_2+X_3)\sinh(X_2+X_4)\sinh(X_3+X_4)\ge0$. Next,
+\[2+N-2c_1P-2s_1\vp=(c_1c_2-c_3c_4)^2-(s_1s_2+s_3s_4)^2=4\textstyle\prod_a\sinh\eta_a=:E .\]
+All $\eta_a\ge0$ increase with $X_1$, so $E\ge0$ and $\partial E/\partial X_1=2s_1c_1-2s_1P-2c_1\vp\ge0$. And $Z=\frac{c_1}{s_1}\frac{\partial E}{\partial X_1}+bE$.
+
+(c) As $c_ic_j\mp s_is_j=\cosh(X_i\mp X_j)\ge1$, it is enough that $s_1(s_1^2-s_l^2)\ge\pm[2s_1s_is_j+s_lg_l]$. But $s_1(s_1^2-s_l^2)=\Phi+s_1g_l+2\vp$, and the differences of the two sides are $\Phi+(s_1\mp s_l)(s_i\mp s_j)^2\ge0$.
+
+(d) $|s_l|c_1^2/s_1\le c_1c_l\le c_1P$. For the part with $b$ we need $c_ic_j(c_1c_l-1)\ge|s_1s_l+s_is_j|$. This follows from $c_1c_l-1\pm(s_1s_l+s_is_j)=\cosh(X_1\pm X_l)-1\pm\frac12[\cosh(X_i+X_j)-\cosh(X_i-X_j)]\ge0$, by (a).
+
+(e) Put $A=X_1+X_l$, $a=X_1-X_l$, $p=X_i+X_j$, $q=X_i-X_j$; $|p|\le a$, $|q|\le A$. The terms with $b$ need $D_\pm\ge0$, where $D_\pm=c_ic_j(c_1-c_l)^2\mp[s_is_j(s_1^2+s_l^2)+s_1s_lg_l]$, and the bracket is $(s_1s_i+s_ls_j)(s_1s_j+s_ls_i)=\frac14[(s_1+s_l)^2(s_i+s_j)^2-(s_1-s_l)^2(s_i-s_j)^2]$. With half-angle formulas
+\[D_+=2\sinh^2\!\tfrac A2\cosh^2\!\tfrac q2\,(\cosh a-\cosh p)+4\sinh^2\!\tfrac a2\sinh^2\!\tfrac q2\,(\cosh^2\!\tfrac A2+\sinh^2\!\tfrac p2),\]
+and $D_-$ is the same with $A\leftrightarrow a$, $p\leftrightarrow q$. Both are $\ge0$ and increase with $X_1$. The terms without $b$ are $\frac{c_1}{s_1}\frac{\partial}{\partial X_1}$ of these.\end{proof}
+
+\section{Four ways to exclude critical points at a given $X$}\label{certs}
+\subsection{One equation and explicit inequalities (E)}
+Only $V_1=0$ and the equations in $Y$ are used here. Let $X_1>0$ and $\D=\coth X_1\,V_1$, that is
+\begin{equation}\label{D}\D=c_1[F(A)+F(A')]+\tfrac{c_1^2}{s_1}F_1+2c_1^2F_2 .\end{equation}
+$\M{\delta}{o_l}$ denotes the symmetric $3\times3$ matrix with diagonal entries $\delta$ and the entry $o_l$ at the place $(i,j)$. Fix $k\in\{1,2\}$. Let $\kappa\ge0$, $0\le\eta\le\kappa$, $\zeta_l,\gamma_l\ge0$ and $\beta_l,\nu_l,o_l$ be real numbers, $b=1+2\kappa c_1$, and $\psi,Z$ as in Lemma~\ref{facts} with this $b$. Put $\rho_l=s_l/s_1$, $\chi=c_1/s_1+\kappa s_1$ and
+\begin{align*}
+\delta&=c_1-P+\kappa(1+\tfrac N2-c_1P)+\eta,\qquad H=(1+b)c_1P-b-\psi\vp,\qquad\xi_l=\tfrac12s_lg_l\psi-b\,s_is_j-\nu_l,\\
+M_l&=c_ic_j[2c_1+\kappa(2+s_1^2+s_l^2)],\qquad M'_l=c_l(2+g_l)(1+\kappa c_1),\qquad\mu_l=s_lg_l\chi,\\
+2\tau_l&=s_is_j[2c_1+\kappa(s_1^2+s_l^2)],\qquad\Lambda_l^\pm=\sinh(X_1\pm X_l)/s_1+\kappa\cosh(X_1\pm X_l),\\
+2r_l&=c_1(M_l-M'_l-\gamma_l+\zeta_l-2o_l\delta),\qquad\epsilon_l=(1+\kappa c_1)c_l(c_i-c_j)^2+\gamma_l-(1-o_l)\delta,\\
+\alpha_l&=c_ic_j(s_1^2-s_l^2)-|s_is_j(s_1^2-s_l^2+2)+2\beta_l-2\rho_l|,\\
+\alpha_l'&=c_ic_j(c_1-c_l)[2c_1+b(c_1-c_l)]-|s_is_j[2c_1^2+b(s_1^2+s_l^2)]-2s_l\psi+2\nu_l|\quad(k=2),\\
+\alpha_l'&=c_ic_j[2c_1^2+b(2+s_1^2+s_l^2)]-|s_is_j|\,[2c_1^2+b(s_1^2+s_l^2)]\quad(k=1).
+\end{align*}
+\begin{proposition}\label{one}Suppose that at $X$ the following conditions hold for $l=2,3,4$:
+\begin{enumerate}\itemsep0pt
+\item[(E1)] $\M{1-\vp/s_1}{-\beta_l}\ge0$, $\ |s_is_j+\frac12\rho_lg_l-\beta_l|\le c_ic_j$, $\ \M{\Phi/s_1}{2\beta_l-\rho_l(2+g_l)}\ge0$;
+\item[(E2)] if $k=2$: $\M{H}{-\nu_l}\ge0$, $\ |\xi_l|\le(1+b)c_1P-b\,c_ic_j$, $\ \M{Z}{2\nu_l-s_l\psi(2+g_l)}\ge0$;
+\item[(E3)] $\alpha_l\ge0$, $\alpha'_l\ge0$, $4r_l^2\le\alpha_l\alpha_l'$;
+\item[(E4)] $\eta+\chi\vp\ge0$; $\ |\mu_l|\le\zeta_l$; $\ |\mu_l-4\kappa s_is_j|\le4\kappa c_ic_j-\zeta_l$; $\ 0\le\gamma_l\pm2\tau_l\le4\Lambda_l^\pm$;
+\item[(E5)] $\delta\M{1}{o_l}\ge0$, and $\sum_l(\epsilon_i+\epsilon_j-\epsilon_l)f_l^2\ge0$ whenever $f_2+f_3+f_4=0$;
+\item[(E6)] $2\kappa c_1k<6-2k$.
+\end{enumerate}
+Then there is no critical point with $V>0$ at $X$ for $Y$ of signature $(6-k,k)$.\end{proposition}
+The second part of (E5) holds if $\epsilon_3>0$, $\epsilon_4\ge0$ and $2(\epsilon_2\epsilon_3+\epsilon_3\epsilon_4+\epsilon_4\epsilon_2)\ge\epsilon_2^2+\epsilon_3^2+\epsilon_4^2$: the matrix of the form in $(f_3,f_4)$ has the diagonal $2\epsilon_4,2\epsilon_3$ and the entry $\epsilon_3+\epsilon_4-\epsilon_2$. If $\epsilon_3>0$ and the inequality is strict, then $\epsilon_4>0$ follows.
+\begin{lemma}\label{T}Let $f(m)=\sum f_{ij,kl}m_{ij}m_{kl}\ge0$ on real $3\times3$ matrices. If $Y\ge0$, then $\sum f_{ij,kl}A_{ik}A'_{jl}\ge\sum f_{ij,kl}B_{il}B_{kj}$.\end{lemma}
+\begin{proof}$Y=\sum_n(u_n,v_n)(u_n,v_n)^t$. With the polar form of $f$, $2\sum f_{ij,kl}A_{ik}A'_{jl}=\sum_{m,n}[f(u_mv_n^t)+f(u_nv_m^t)]\ge2\sum_{m,n}f(u_mv_n^t,u_nv_m^t)$, and this is twice the right side.\end{proof}
+So a term $m_{ii}m_{jj}$ of $f$ gives $a_la'_l$ on the left and $d_le_l$ on the right, $m_{ij}m_{ji}$ gives $a_la_l'$ and $z_iz_j$, $m_{ij}^2$ gives $y_iy'_j$ and $B_{ij}^2$, and $m_{ii}^2$ gives $y_iy'_i$ and $z_i^2$.
+\begin{proof}[Proof of Proposition \ref{one}]For $Y=\mathsf P-\mathsf N$ as in (\ref{PN}) let $E_l(Y)=d_l^2+e_l^2$. We show
+\begin{align}
+\D(\mathsf P,\mathsf P)-Q(\mathsf P,\mathsf P)&\ge\textstyle\sum_l\alpha_lE_l(\mathsf P),\label{P}\\
+\D(\mathsf N,\mathsf N)+b\,Q(\mathsf N,\mathsf N)&\ge\textstyle\sum_l\alpha_l'E_l(\mathsf N),\label{Nn}\\
+-2\D(\mathsf P,\mathsf N)-(b-1)Q(\mathsf P,\mathsf N)&\ge-\textstyle\sum_l4r_l\,[d_l(\mathsf P)d_l(\mathsf N)+e_l(\mathsf P)e_l(\mathsf N)].\label{Mm}
+\end{align}
+By (E3) the sum of the right sides is $\ge0$. So at a critical point, by (\ref{PN}),
+\[0=\D(Y,Y)\ge Q(\mathsf P,\mathsf P)-b\,Q(\mathsf N,\mathsf N)+(b-1)Q(\mathsf P,\mathsf N)=Q(Y,\mathsf P)+b\,Q(Y,\mathsf N)=[(6-k)-bk]\la .\]
+The bracket is $6-2k-2\kappa c_1k>0$ by (E6). Hence $\la\le0$.
+
+\emph{Proof of (\ref{P}).} $\D-Q=F_1/s_1+(c_1^2+1)F_2-F_0$ contains no term in $A$ alone or in $A'$ alone. Its terms with $A$ and $A'$ are twice the left side of Lemma~\ref{T} for
+\[f=(1-\tfrac{\vp}{s_1})\sum_im_{ii}^2+\sum_l\bigl[c_ic_j(m_{ij}^2+m_{ji}^2)-2\beta_lm_{ii}m_{jj}-2(s_is_j+\tfrac12\rho_lg_l-\beta_l)m_{ij}m_{ji}\bigr],\]
+and $f\ge0$ by the first two parts of (E1). After Lemma~\ref{T} there remains the form
+\[\tfrac{\Phi}{s_1}\sum_iz_i^2+\sum_l\bigl\{[4\beta_l-2\rho_l(2+g_l)]z_iz_j+c_ic_j(s_1^2-s_l^2)(d_l^2+e_l^2)-2[s_is_j(s_1^2-s_l^2+2)+2\beta_l-2\rho_l]d_le_l\bigr\},\]
+and this is $\ge\sum\alpha_lE_l$ by the third part.
+
+\emph{Proof of (\ref{Nn}), $k=2$.} $\mathsf N$ has at most two non-zero eigenvalues, so $2\tr\mathsf N^2-(\tr\mathsf N)^2\ge0$. Subtract $(1+b)c_1P$ times this from the left side. The terms in $A$ alone become $(1+b)c_1\sum_l[c_l(c_i-c_j)^2a_l^2+2(P-c_l)(y_iy_j-a_l^2)]\ge0$, the same holds for $A'$, and the terms with $A$ and $A'$ are twice the left side of Lemma~\ref{T} for
+\[f=H\sum_im_{ii}^2+\sum_l\bigl[((1+b)c_1P-b\,c_ic_j)(m_{ij}^2+m_{ji}^2)-2\nu_lm_{ii}m_{jj}-2\xi_lm_{ij}m_{ji}\bigr]\ge0 .\]
+There remains
+\[Z\sum_iz_i^2+\sum_l\bigl\{[4\nu_l-2s_l\psi(2+g_l)]z_iz_j+c_ic_j(c_1-c_l)[2c_1+b(c_1-c_l)](d_l^2+e_l^2)-2[\ldots]d_le_l\bigr\},\]
+where $[\ldots]$ is the expression between the bars in $\alpha_l'$. This is $\ge\sum\alpha'_lE_l$ by (E2).
+
+\emph{Proof of (\ref{Nn}), $k=1$.} $\mathsf N=(m,n)(m,n)^t$ has rank one, so $a_l^2=y_iy_j$, $a_la_l'=d_le_l=z_iz_j$, $z_i^2=y_iy_i'$, $d_l^2=y_iy'_j$, $e_l^2=y_jy_i'$. The left side becomes a sum of $2\times2$ blocks: those in $(d_l,e_l)$ are $\ge\alpha_l'E_l$; those in $(m_i^2,n_i^2)$ and $(a_l,a'_l)$ are $\ge0$ because $|s_l|/c_l\le s_1/c_1$ and $|\vp|/P\le s_1/c_1$; the terms $z_i^2$ that are left have a positive coefficient.
+
+\emph{Proof of (\ref{Mm}).} Both sides are bilinear, so we may take $\mathsf P=pp^t$, $\mathsf N=nn^t$, $p=(x,x')\perp n=(m,m')$, all vectors in $\R^3$. Put $f_i=x_im_i$, $f_i'=x_i'm_i'$, $v_i=x_im_i'$, $w_i=x_i'm_i$, and for $l$: $I_1=x_im_j$, $I_2=x_jm_i$, $J_1=x'_im'_j$, $J_2=x'_jm'_i$, $L_1=x_im'_j$, $L_2=x_jm'_i$, $R_1=x'_im_j$, $R_2=x'_jm_i$. Then $-\frac1{c_1}\D(\mathsf P,\mathsf N)-\kappa Q(\mathsf P,\mathsf N)$ equals
+\begin{align*}
+&\textstyle-P(1+\kappa c_1)\sum(f_i^2+f_i'^2)-[2c_1+\kappa(2+N)]\sum f_if'_i+\chi\vp\sum(v_i^2+w_i^2)+\kappa\sum(v_i-w_i)^2\\
+&\textstyle+\sum_l\bigl\{c_l(1+\kappa c_1)[(I_1-I_2)^2+(J_1-J_2)^2]+2\chi s_l(I_1-I_2)(J_1-J_2)-M'_l(f_if_j+f'_if'_j)-M_l(f_if_j'+f_jf_i')\\
+&\quad+\mu_l(v_iv_j+w_iw_j)+2\tau_l(v_iw_j+v_jw_i)+\kappa c_ic_j[(L_1-R_2)^2+(L_2-R_1)^2]-2\kappa s_is_j(L_1-R_2)(L_2-R_1)\bigr\}.
+\end{align*}
+The right side of (\ref{Mm}), divided by $2c_1$, is $-\sum_l\frac{2r_l}{c_1}(f_if'_j+f_jf_i')$. Bringing it to the left changes $M_l$ into $\tilde M_l=M_l-2r_l/c_1=M_l'+\gamma_l-\zeta_l+2o_l\delta$. We use the products
+\[f_if_j=I_1I_2,\ f_i'f_j'=J_1J_2,\ v_iv_j=L_1L_2,\ w_iw_j=R_1R_2,\ v_iw_j=I_1J_2,\ v_jw_i=I_2J_1,\ f_if_j'=L_1R_2,\ f_jf'_i=L_2R_1,\ f_if_i'=v_iw_i\]
+to add zero three times, $\gamma_l(I_1I_2+J_1J_2-f_if_j-f_i'f_j')$, $\zeta_l(L_1R_2+L_2R_1-f_if'_j-f_jf'_i)$ and $2\eta(v_iw_i-f_if'_i)$. The result is a sum of four parts.
+\begin{itemize}\itemsep0pt
+\item In $v,w$: $(\eta+\chi\vp)\sum(v_i^2+w_i^2)+(\kappa-\eta)\sum(v_i-w_i)^2\ge0$.
+\item In $L_1\pm R_2$, $L_2\pm R_1$: $\frac{\zeta_l}4(x_1^2+x_2^2)+\frac{\mu_l}2x_1x_2$ for the upper sign and $(\kappa c_ic_j-\frac{\zeta_l}4)(x_1^2+x_2^2)+(\frac{\mu_l}2-2\kappa s_is_j)x_1x_2$ for the lower sign. Both are $\ge0$ by (E4).
+\item In $x_1=I_1\pm J_1$, $x_2=I_2\pm J_2$: $\frac12[\Lambda_l^\pm(x_1-x_2)^2+(\gamma_l\pm2\tau_l)x_1x_2]\ge0$, because $c_l(1+\kappa c_1)\pm\chi s_l=\Lambda_l^\pm$.
+\item In $f^\pm=f\pm f'$: the form $\frac12\delta\,[\sum_i(f_i^-)^2+2\sum_lo_lf_i^-f_j^-]\ge0$, and
+\begin{equation}\label{fplus}-\tfrac12\bigl[\delta+2P(1+\kappa c_1)\bigr]\sum_i(f_i^+)^2-\tfrac12\sum_l(\tilde M_l+\zeta_l+M'_l+\gamma_l)f_i^+f_j^+ .\end{equation}
+Here $\sum f_i^+=p\cdot n=0$, so $f_i^+f_j^+=\frac12[(f_l^+)^2-(f_i^+)^2-(f_j^+)^2]$. With $\tilde M_l+\zeta_l+M'_l+\gamma_l=2M'_l+2\gamma_l+2o_l\delta$ and $M_l'=(1+\kappa c_1)[2P+c_l(c_i-c_j)^2]$, (\ref{fplus}) is $\frac12\sum_l(\epsilon_i+\epsilon_j-\epsilon_l)(f_l^+)^2\ge0$.\qedhere
+\end{itemize}\end{proof}
+
+\subsection{The ray form of (E)}
+Near the ray $X=(s,s,0,0)$ the matrices in (E1), (E2) are nearly degenerate. There we use fixed splits.
+\begin{lemma}\label{rayform}Let $\beta_l=\rho_l(1+\frac12g_l)$ and $\nu_l=\psi s_l(1+\frac12g_l)$. Then in the whole chamber all conditions in (E1), (E2) and $\alpha_l,\alpha_l'\ge0$ hold, except $\M{1-\vp/s_1}{-\beta_l}\ge0$ and $\M H{-\nu_l}\ge0$. Put
+\[T=\tfrac{s_3+s_4}{s_1},\ h=\tfrac{s_1-s_2}{s_1},\ m=\tfrac{s_1s_2}2,\ \Delta=\bigl(1+\tfrac{s_2^2+s_3s_4}2\bigr)T,\ D=1-\tfrac{\vp}{s_1},\ W(x)=x^2+x\beta_2-\beta_3^2-\beta_4^2 .\]
+Then $h\ge T\ge0$. The first matrix is $\ge0$ if $D>0$, $W(D)>0$ and $(h-mT^2)W(D)\ge\beta_2\Delta^2$. The second one is $\ge0$ if $D-h>0$, $W(D-h)>0$ and $(\theta h-mT^2)W(D-h)\ge\beta_2\Delta^2$ with $\theta=[1+(1+b)s_1^2]^{-1}$. If $T>0$, the two last inequalities also follow from $(1-mT)W(D)\ge\beta_2\Delta^2/T$ and $(\theta-mT)W(D-h)\ge\beta_2\Delta^2/T$.\end{lemma}
+\begin{proof}The off-diagonal entries in the third parts of (E1) and (E2) vanish, and $\Phi,Z\ge0$ by Lemma~\ref{facts}(b). The second part of (E1) reads $|s_is_j-\rho_l|\le c_ic_j$, which follows from $|\rho_l|\le1$ and $c_ic_j-|s_is_j|\ge1$; the second part of (E2) is Lemma~\ref{facts}(d). $\alpha_l,\alpha'_l\ge0$ is Lemma~\ref{facts}(c), (e); for $k=1$ it is clear.
+
+$h\ge T$: with $t=X_3+X_4\ge0$, $s_1-s_2\ge\sinh(X_2+t)-\sinh X_2=2\cosh(X_2+\frac t2)\sinh\frac t2\ge2\cosh\frac{X_3-X_4}2\sinh\frac t2=s_3+s_4$. One checks $D-\beta_2=h-mT^2$ and $\beta_3+\beta_4=\Delta$. The largest eigenvalue of $\M0{\beta_l}$ is the largest root of
+\begin{equation}\label{cubic}x^3-x\sum\beta_l^2-2\beta_2\beta_3\beta_4=(x-\beta_2)W(x)-\beta_2\Delta^2,\end{equation}
+and for $x\ge\max(\beta_2,0)$ this increases as soon as $W(x)>0$. This gives the first claim. Since $s_1\psi=1+(1+b)s_1^2=1/\theta$, we have $\M H{-\nu_l}=\frac1\theta\M D{-\beta_l}-(1+b)c_1(c_1-P)\mathbf1$. If $P\ge c_1$ this is no loss. If $P<c_1$, then $c_1(c_1-P)\le c_1(c_1-c_2)\le s_1(s_1-s_2)=s_1^2h$, because $\cosh(X_1-X_2)\ge1$. So $\M H{-\nu_l}\ge\frac1\theta\M{D'}{-\beta_l}$ with $D'=D-(1-\theta)h\ge D-h$ and $D'-\beta_2=\theta h-mT^2$. $W$ increases for $x\ge0$, so the second claim follows as the first one. For the last sentence multiply by $T$ and use $h\ge T$.\end{proof}
+In the ray form of (E) we also take $r_2=0$. This fixes $o_2$; $\kappa,\eta,\zeta_l,\gamma_l,o_3,o_4$ remain free.
+
+\subsection{Large $X$ (L)}
+\begin{proposition}\label{large}Let $\omega=\coth X_1\,|\tanh X_2\tanh X_3\tanh X_4|$. If $\Phi>0$, $\omega<1$ and $\sum_{l}\frac1{1+(1-\omega)c_l^2}<1$, then $V_1>0$ for every $Y\ne0$. So there is no critical point at this $X$, for any signature and any value of $V$.\end{proposition}
+\begin{proof}$V_1=\tanh X_1\,\D$, and (\ref{D}) is a sum of blocks. In $(y_i\pm y'_i)/\sqrt2$ the matrix is $c_1P\,[\diag(1\mp\omega'+c_i^{-2})-hh^t]$, $h_i=1/c_i$, $\omega'=\pm\omega$. It is positive if $1-\omega>0$ and $\sum c_l^{-2}/(1-\omega+c_l^{-2})<1$. In $z$ it is $2c_1^2\M1{-\rho_l}$ with $|\rho_l|<1$ and determinant $\Phi/s_1^3>0$. In $(d_l,e_l)$ it is $2c_1^2[c_ic_j(d^2+e^2)-2(s_is_j-\rho_l)de]$, and $|s_is_j-\rho_l|<|s_is_j|+1\le c_ic_j$. In $(a_l,a_l')$ it is $c_1c_l(4+g_l)(a^2+a'^2)-2\frac{c_1^2}{s_1}s_lg_laa'$, and $c_1|s_l|\le s_1c_l$.\end{proof}
+
+\subsection{Positive quadratic forms (S) and (G)}
+\begin{lemma}\label{Sl}Let $m\in\R^4$ and $w=\diag(w_2,w_3,w_4,w_2,w_3,w_4)$ with $w_2+w_3+w_4>0$. If the quadratic form $\sum_rm_rV_r(Y)-Q(Y,\frac12(wY+Yw))$ is positive definite, there is no critical point with $V\ge0$ at $X$, for any signature.\end{lemma}
+\begin{proof}By (\ref{crit}) and (\ref{weights}) its value at a critical point is $-2\la(w_2+w_3+w_4)$.\end{proof}
+\begin{lemma}\label{G}Let $k\in\{1,2\}$, $m\in\R^4$, $a,b\in\R$, $\xi=\diag(\xi_2,\xi_3,\xi_4,\xi_2,\xi_3,\xi_4)$ with $(6-k)a+kb-4(\xi_2+\xi_3+\xi_4)>0$, and $\D'(Y)=\sum_rm_rV_r(Y)+Q(Y,\xi Y+Y\xi)$. Suppose that
+\[\D'(\mathsf P-\mathsf N)-a\,Q(\mathsf P-\mathsf N,\mathsf P)+b\,Q(\mathsf P-\mathsf N,\mathsf N)=F(\mathsf P,\mathsf N)+C(\mathsf P,\mathsf N),\]
+where $F$ is a positive definite quadratic form in the $21+21$ entries and $C$ is a sum of terms of the types
+\begin{enumerate}\itemsep0pt
+\item[(i)] $\sum W_{\mu\nu}\langle v_\mu,(\Lambda^2\mathsf P)v_\nu\rangle$, $\sum W_{\mu\nu}\langle v_\mu,(\mathsf P\otimes\mathsf N)v_\nu\rangle$, $\sum W_{\mu\nu}\langle v_\mu,(\Lambda^2\mathsf N)v_\nu\rangle$ with $(W_{\mu\nu})\ge0$; for $k=1$ any $W$ in the third one;
+\item[(ii)] $\sum W_{\mu\nu}[2\tr(a_\mu\mathsf Na_\nu\mathsf N)-\tr(a_\mu\mathsf N)\tr(a_\nu\mathsf N)]$ with $(W_{\mu\nu})\ge0$ and symmetric matrices $a_\mu$;
+\item[(iii)] $\sum\theta_l[(\mathsf{PN})_{ll}+(\mathsf{PN})_{l'l'}]$, $\theta_l\in\R$.
+\end{enumerate}
+Then there is no critical point with $V>0$ at $X$ for $Y$ of signature $(6-k,k)$.\end{lemma}
+\begin{proof}For $\mathsf P,\mathsf N$ as in (\ref{PN}) $C\ge0$: in (i) $\Lambda^2\mathsf N=0$ for $k=1$; in (ii) write $W$ as a sum of squares and use that $\mathsf N^{1/2}a\,\mathsf N^{1/2}$ has at most two non-zero eigenvalues, which are real; in (iii) $\mathsf{PN}=0$. At a critical point $\D'(Y)=4\la\sum\xi_l$, so $-[(6-k)a+kb-4\sum\xi_l]\la=F+C\ge0$.\end{proof}
+
+\section{Small three-form part}\label{small}
+\begin{proposition}\label{M}There is no critical point with $V>0$ for $Y$ of signature $(5,1)$ or $(4,2)$ if $X_4\ge0$ and $X_1\le\frac34$, or if $X_4<0$ and $X_1\le\frac12$.\end{proposition}
+For $X_1=0$ we have $V=2\tr Y^2-(\tr Y)^2$ and (\ref{crit}) reads $2Y^2-(\tr Y)Y=\la\mathbf1$. So $Y$ has at most two eigenvalues, and if it has two, $x$ with multiplicity $6-k$ and $x'$ with multiplicity $k$, then $2(x+x')=\tr Y$, that is $(4-k)x+(k-2)x'=0$. For $k=1$ this is $x'=3x$, for $k=2$ it is $x=0$. Both are impossible for the given signature. Let now $X_1>0$ and $y=s_1^2$. We use Proposition~\ref{one} with $r_l=0$. This fixes $o_l$ by $2o_l\delta=M_l-M_l'-\gamma_l+\zeta_l$, and (E3) becomes $\alpha_l,\alpha'_l\ge0$. The conditions for $k=2$ contain those for $k=1$: (E6) is weaker for $k=1$, and $\alpha_l'\ge0$ is clear there. So let $k=2$. Put $h_l=c_l-1$ and
+\[\omega_l=M_i+M_j-M_l-c_1-\kappa(1+\tfrac N2)-P(1+\kappa c_1).\]
+Since $c_l(c_i+c_j)-c_ic_j\ge1+2h_l-h_ih_j$, $s_l^2(1+c_ic_j)\le h_l(2+h_l)(1+c_1^2)$ and $-2c_1P=(c_1-P)^2-c_1^2-P^2$, we get, with $\hat e=P^2-1-N'$,
+\begin{equation}\label{W}\omega_l\ge(c_1-P)+2c_1(2h_l-h_ih_j)+\kappa\bigl\{(2+y)(2h_l-h_ih_j)-s_l^2(1+c_ic_j)+\tfrac12[(c_1-P)^2-\hat e]\bigr\}.\end{equation}
+
+\begin{proof}[Proof for $X_4\ge0$, $X_1\le\frac34$]Here $c_1\le1.2947$, $y\le0.6763$. Take $\eta=0$, $\kappa$ the smallest number with $\mu_l\le2\kappa\cosh(X_i+X_j)$ for all $l$, $\zeta_l=\mu_l$, $\gamma_l=M_l-M_l'-0.15\mu_l$, $\beta_l=\rho_l$, $\nu_l=s_l\psi$.
+
+\emph{Size of $\kappa$.} $s_lg_l\le\sinh(X_1-x)\sinh^2x<0.0688$ with $x=X_i+X_j$, and $s_lg_l/s_1$ is bounded by its bound at $X_1=\frac34$. So $\kappa\le0.0688\cdot1.5745/(2-0.0566)<0.0558$, $2\kappa c_1<0.145$, $b<1.145$, $s_1\chi=c_1+\kappa y<1.3325$, and (E6) holds.
+
+\emph{(E4).} The first three conditions are clear from the choice of $\kappa$. Since $c_1\ge c_l\cosh(X_i+X_j)$, $2\cosh(X_i+X_j)\cosh(X_i-X_j)=2+2g_l$ and $c_1^2+c_l^2\ge2c_1c_l$, we get $M_l-M'_l-2\tau_l\ge c_lg_l(1-\kappa c_1)\ge0.92g_l$, and $0.15\mu_l\le0.2g_l$; so $\gamma_l\pm2\tau_l\ge0$. With $x=X_1-X_l\ge X_i+X_j$,
+\[\gamma_l+2\tau_l\le2c_1\cosh x-2c_l+\kappa[(c_1^2+c_l^2)\cosh x-2c_1c_l]=2s_1\sinh x+\kappa\sinh x\tanh\tfrac x2\,[c_1^2+c_l^2+\cosh(X_1+X_l)-1],\]
+which is $\le1.75\sinh x\le4\sinh x/s_1\le4\Lambda_l^\pm$.
+
+\emph{(E5).} The entries of $\delta\M1{o_l}$ off the diagonal are $0.575\mu_l$. Their sum in a row is $0.575\chi(s_i+s_j)(s_l^2+s_is_j)\le0.575\,s_1\chi\,\sigma<0.77\sigma$ for some $l$, since $(s_i+s_j)(s_l^2+s_is_j)\le\max(s_l,s_i+s_j)\,\sigma$. And $\delta=c_1-P+\frac\kappa2[(c_1-P)^2-\hat e]\ge\sigma$: we have $c_1-P\ge\sigma$, and $\hat e\le\sigma^2$ because all products $s_is_j$ are $\le\sinh^2\frac38<2$. For the second part we use (\ref{fplus}) directly: it is $\frac12\sum\omega_l(f_l^+)^2-\frac12\cdot0.85\sum\mu_lf_i^+f_j^+$. In (\ref{W}) $(2+h_l)(1+c_ic_j)\le2(2+y)$ and $h_ih_j=s_is_j\tanh\frac{X_i}2\tanh\frac{X_j}2\le0.035\,s_is_j$. So $\omega_l\ge\sigma-0.035\,[2c_1+\kappa(2+y)]\,\sigma\ge0.9\sigma$, while $0.85|\sum\mu_lf_i^+f_j^+|\le0.425\cdot1.3325\,\sigma\sum(f_i^+)^2\le0.57\sigma\sum(f_i^+)^2$.
+
+\emph{(E1).} $1-\vp/s_1\ge\sum\rho_l$ by Lemma~\ref{facts}(a), so the first matrix is diagonally dominant. As $s_1\ge s_lc_ic_j$, $\frac12\rho_lg_l\le\frac12(\frac{c_i}{c_j}+\frac{c_j}{c_i})\le\cosh(X_i-X_j)=c_ic_j-s_is_j$; this gives the second part. The third matrix is $\M{\Phi/s_1}{-\rho_lg_l}$. Here $y\ge(\sum s_l)^2=N'+2\sigma$ and $9\vp\le\sigma\sum s_l\le\sigma s_1$, so $\Phi/s_1\ge\frac{16}9\sigma$, and the sum in a row is $\le\sigma$. Finally $\alpha_l=\cosh(X_i-X_j)(y-s_l^2)-2s_is_j\ge0$, because $y-s_l^2=\sinh(X_1-X_l)\sinh(X_1+X_l)\ge(s_i+s_j)^2\ge4s_is_j$.
+
+\emph{(E2).} $-\xi_l=s_l\psi(1-\frac12g_l)+b\,s_is_j$ with $g_l\le2$, so Lemma~\ref{facts}(d) gives the second part, and $\alpha_l'\ge0$ follows from (e). The third matrix is $\M Z{-s_lg_l\psi}$, $Z\ge2c_1\sigma-2\psi\vp$ as for $\delta$. With $x=s_l$, $x'=s_i+s_j$, $x''=s_is_j\le\frac14x'^2$ we have $x'(x^2+x'')+2xx''\le(x+x')(xx'+x'')\le s_1\sigma$. So it is enough that $s_1\psi\le2c_1$, that is $1+(1+b)y\le2c_1$. The difference is convex in $c_1$, negative at $c_1=1$, and $2.451-2.589<0$ at $X_1=\frac34$. For the first matrix let $\Lambda$ be the largest eigenvalue of $\M0{\rho_l}$, $R_2=\sum\rho_l^2$, $\vp_1=\rho_2\rho_3\rho_4$. Then $\Lambda^3-\Lambda R_2-2\vp_1=0$ and $\rho_2,\,\frac23\sum\rho_l\le\Lambda\le1$; let $\Lambda>0$, since for $\Lambda=0$ the claim is clear. We need $H\ge s_1\psi\,\Lambda$. From $P^2\ge1+yR_2=(1+y\Lambda^2)-2y\vp_1/\Lambda$ (both sides $\ge1$) we get $P\ge\sqrt{1+y\Lambda^2}-y\vp_1/\Lambda$, and $c_1\sqrt{1+y\Lambda^2}\ge1+y\Lambda$. Hence
+\[H-s_1\psi\Lambda=(1+b)(c_1P-1-y\Lambda)+(1-\Lambda)-s_1\psi\,y\vp_1\ge(1-\Lambda)-(1+b)yc_1\vp_1/\Lambda-s_1\psi\,y\vp_1 .\]
+Let $x=\rho_3+\rho_4\le\frac23$. As $\sum\rho_l\le1$, $1-\Lambda^2=1-R_2-2\vp_1/\Lambda\ge2\rho_2x$, so $1-\Lambda\ge\rho_2x$. With $\vp_1\le\frac14\rho_2x^2$ and $\Lambda\ge x$ the right side is $\ge\rho_2x\{1-\frac14[1.88+1.11]\}\ge0$.\end{proof}
+
+\begin{proof}[Proof for $X_4<0$, $X_1\le\frac12$]Here $c_1\le1.12763$, $y\le0.27155$. Take $\eta=\kappa=\frac32y$, $\zeta_l=3y$, $\gamma_l=M_l+3y-M'_l$, and $\beta_l,\nu_l$ as in Lemma~\ref{rayform}. Then $o_l=0$, $2\kappa c_1=3c_1y\le0.919<1$, which is (E6), and $b\le1.919$.
+
+\emph{(E1), (E2).} By Lemma~\ref{rayform} only two matrices are left. Since $X_4<0$ and $s_2s_3\le2$, $\beta_2\ge\beta_3\ge|\beta_4|$ and $\Delta=\beta_3-|\beta_4|\le\beta_2$. For $\theta_0=\sqrt2-1$ and $x=\beta_2+\theta_0\Delta$ the polynomial (\ref{cubic}) is $\ge(3\theta_0^2+2\theta_0-1)\Delta^2\beta_2-\theta_0(1-\theta_0^2)\Delta^3\ge0$: $W(x)$ is smallest for $\beta_3=\beta_2$, and the two numbers in brackets are equal to $0.343\ldots$. So the largest eigenvalue of $\M0{\beta_l}$ is $\le\beta_2+0.4143\Delta$. With $\Delta\le(1+\frac y2)T$, $h\ge T$ and $mT\le\frac y2\rho_2(1-\rho_2)\le\frac y8$ both matrices are $\ge0$ if
+\[\theta\ge\tfrac y8+0.4143\,(1+\tfrac y2),\qquad\theta^{-1}=1+(1+b)y\le1.7927,\]
+and $1.7927\cdot0.5045<1$. (The first matrix needs this with $1$ in place of $\theta$.)
+
+\emph{(E4).} $\chi|\vp|\le c_1y+\kappa y^2\le1.239y\le\eta$, and $|\mu_l|\le2(c_1y+\kappa y^2)\le2.478y\le\zeta_l$; the third condition follows from $c_ic_j-|s_is_j|\ge1$ and $2.478y\le4\kappa-\zeta_l=3y$. Let $x=|X_i|+|X_j|$, $x'=\bigl||X_i|-|X_j|\bigr|$, so $2+g_l=1+\cosh x\cosh x'$, and $x\le2X_1-x'$. Then, with $c_l\le c_1$,
+\[M_l-M'_l-2|\tau_l|\ge-c_1[\cosh x'(\cosh x-1)-(\cosh x'-1)]-\kappa(\cosh x-1)(c_1^2\cosh x'-1).\]
+For $x=2X_1-x'$ both terms are smallest at $x'=0$. (For the second one: the logarithmic derivative of the product is $-\coth(X_1-\frac{x'}2)+c_1^2\sinh x'/(c_1^2\cosh x'-1)\le-\coth X_1+c_1^2s_1/(c_1^3-1)<0$.) So the right side is $\ge-2c_1y-2\kappa y^2\ge-2.478y$ and $\gamma_l\pm2\tau_l\ge0$. For the upper bound $\Lambda_l^\pm\ge\kappa$, so $4\kappa=6y$ is enough. By Lemma~\ref{facts}(a) $x\le X_1+|X_l|$, and
+\[\gamma_l+2|\tau_l|\le[(2c_1-c_l)\cosh(X_1+|X_l|)-c_l]+\kappa\cosh x\,(c_1^2+c_l^2-1-c_1c_l)+3y\le2c_1y+\kappa y\cosh1+3y<5.9y .\]
+(The first bracket increases with $|X_l|$, because $c_1\tanh\frac{X_1+|X_l|}2\ge|s_l|$.)
+
+\emph{(E5).} $\delta=c_1-P+\kappa(2+\frac N2-c_1P)$ decreases when some $s_l^2\le y$ increases; so $\delta\ge-c_1y+\kappa c_1^2(1-y)>0$, because $\kappa/y=\frac32>1/(c_1(1-y))$, which is $\le1.218$. For the second part $\epsilon_i+\epsilon_j-\epsilon_l=\omega_l+\zeta_l-\kappa=\omega_l+\frac32y$. In (\ref{W}) use $P\le c_1^2c_l$, $h_ih_j\le(c_1-1)^2$ and $\hat e\le y^2+s_l^2(2y+y^2)$:
+\[\omega_l\ge-c_1(c_1{-}1)+c_1(4-c_1)h_l-2c_1(c_1{-}1)^2-\kappa(2+y)[(c_1{-}1)^2+h_l^2]-\tfrac\kappa2[y^2+h_l(2+h_l)(2y+y^2)].\]
+As $c_1-1=y/(1+c_1)$ and $c_1(4-c_1)\ge3$, this is $\ge-(0.530+0.136+0.056+0.056)y+3h_l-0.28h_l-0.94h_l^2\ge-0.78y$ for $0\le h_l\le0.128$.\end{proof}
+
+\section{The neighbourhood of the ray}\label{nearray}
+\begin{theorem}\label{ray}Let $X$ be in the chamber with $\frac32\le X_1\le4$, $X_1-X_2\le\frac15$, $X_3+|X_4|\le\frac15$. Then $Y$ has signature $(3,3)$ at every critical point with $V>0$ at this $X$. So $\so(5,1)$ and $\so(4,2)$ have no such point there.\end{theorem}
+\subsection{Idea and notation}
+On the ray $X=(s,s,0,0)$ all forms in Section~\ref{certs} have degenerate directions, and next to it they have two cross terms that point into these directions. We take a combination of the four equations $V_r=0$ in which both cross terms vanish exactly. What is left forces $z^2>uv$ for the block $\binom{u\ z}{z\ v}$ of $Y$ on the axes $2,2'$. Then the equations $GY=\la\mathbf1$ in the rows $2,2'$ force three negative and three positive directions.
+
+Let $d=X_1-X_2$ and $t=X_3+X_4$. By (\ref{chamber}) $0\le t\le d$. Put
+\[C=c_1c_2,\ K=c_3c_4,\ p=s_1s_2,\ q=s_3s_4,\ J=(s_1-s_2)^2,\ S=s_3+s_4,\ R=s_3-s_4,\ g=s_3^2+s_4^2,\]
+\[e=\cosh d-1,\ a_0=\tfrac{s_1}{s_2}+\tfrac{s_2}{s_1}=2+\tfrac Jp,\ D=\tfrac{(c_3-c_4)^2}K,\ \omega=\tfrac{4\max(q,0)}p,\ \Omega=2-\omega,\ K'=-\tfrac{q(2+D)}p .\]
+$q$ has the sign of $X_4$. We use $p=C-1-e$, $J=e(2C-e)$, $s_1^2+s_2^2=2p+J$, $g=S^2-2q=R^2+2q$, $K-q=\cosh(X_3-X_4)$, $K+q=\cosh t$, $c_3-c_4=SR/(c_3+c_4)$. For $Y$ let
+\[u=Y_{22},\ v=Y_{2'2'},\ z=Y_{22'},\ L=z^2-uv,\quad n_{0,1}=(Y_{33}+Y_{44})\pm(Y_{3'3'}+Y_{4'4'}),\quad\beta=Y_{33}-Y_{44},\ \beta'=Y_{3'3'}-Y_{4'4'},\]
+\[\zeta_\pm=Y_{33'}\pm Y_{44'},\quad\delta_\pm=Y_{34'}\pm Y_{43'},\quad f=Y_{34},\ f'=Y_{3'4'} .\]
+The other eight entries of $Y$ connect $\{2,2'\}$ with $\{3,4,3',4'\}$. Let
+\[D_X=\sum_{(j,k)=(3,4),(4,3)}\bigl[2c_1c_jc_2^2(Y_{2k}^2+Y_{2'k'}^2)+2c_2c_kc_1^2(Y_{2k'}^2+Y_{2'k}^2)\bigr].\]
+
+\subsection{A combination without cross terms}
+Let $\Rem(Y)=\sum_rm_rV_r(Y)-Q(Y,\frac12(wY+Yw))$ with
+\begin{equation}\label{mult}m=\Bigl(\coth X_1,\;\coth X_2,\;-\frac{s_4}{p\,c_3},\;-\frac{s_3}{p\,c_4}\Bigr),\qquad w=\diag(2-\omega,\omega,\omega,2-\omega,\omega,\omega).\end{equation}
+By (\ref{crit}), (\ref{weights}) $\Rem(Y)=-2\la(2+\omega)\le-4\la$ at a critical point with $\la>0$. The third and fourth equation act on the coefficients of $V$ by $c_3\to-q/(pc_3)$, $c_4\to-q/(pc_4)$, $s_3\to-s_4/p$, $s_4\to-s_3/p$; hence $K\to K'$, $q\to-g/p$, $g\to-4q/p$. In $V$ the terms that contain $z$ and $\zeta_\pm$ are $-2z[(s_1+s_2)S\zeta_+-(s_1-s_2)R\zeta_-]$. The first two equations and $w$ turn them into $-2z[S(\frac1{s_1}+\frac1{s_2})\zeta_++R(\frac1{s_2}-\frac1{s_1})\zeta_-]$, the last two add $+\frac2pz[(s_1+s_2)S\zeta_++(s_1-s_2)R\zeta_-]$, and the sum is $0$. So
+\begin{align*}
+\Rem&=a(u^2+v^2)+b\,uv-\Gamma z^2+\tfrac14N_0n_0^2+\tfrac14N_1n_1^2+\tfrac12Z_+\zeta_+^2+\tfrac12Z_-\zeta_-^2+\tfrac12E_-\delta_-^2+\tfrac12E_+\delta_+^2\\
+&\quad+\tfrac12[\Omega C(K{+}1)+CK'](\beta^2+\beta'^2)-[\Omega pq+qa_0+\omega(K{-}1)-K'-g]\beta\beta'\\
+&\quad+[\Omega C(4+g)-\tfrac{4Cq}p](f^2+f'^2)-2[\Omega pg+ga_0+2\omega q-4q+\tfrac{2g}p]ff'+\Pi+\Xi,
+\end{align*}
+\begin{align*}
+a&=\omega CK+CK',\quad b=4+2g-2qa_0-2\omega(1+pq),\quad\Gamma=4+2g+\tfrac{4q}p-\omega(4+2p+J+g),\\
+N_0&=\Omega[C(\cosh(X_3{-}X_4)-1)+q(1+e)]+\omega(1+K)-qa_0+(C-1)K'+g,\\
+N_1&=\Omega[C(\cosh t-1)-q(1+e)]-\omega(1+K)+qa_0+(C+1)K'-g,\\
+Z_+&=2J(1-\tfrac1p)-\omega(4+J+R^2)+\tfrac{2R^2}p,\qquad Z_-=2J+8p+4+2a_0-\omega(4+J+4p+g+2q)-\tfrac{2S^2}p,\\
+E_-&=2J(1-\tfrac1p)+2(\cosh t-1)(2p{+}J{+}2)-\omega[4K+J+(\cosh t-1)(2p{+}J)]+K'(4{+}2p{+}J)-\tfrac{g(2p+J)}p,\\
+E_+&=2(K{-}q)(2p{+}J{+}2)+4p+2a_0-\omega[K(4{+}2p{+}J)+2p-q(2p{+}J)]+K'(4{+}2p{+}J)+\tfrac{g(2p+J)}p,\\
+\Pi&=\tfrac q{2p}\bigl(\tfrac1{c_3}+\tfrac1{c_4}\bigr)[(c_1+c_2)(u+v)n_0+(c_1-c_2)(u-v)n_1]+\tfrac{q(c_3-c_4)}{pK}[u(c_1\beta-c_2\beta')+v(c_1\beta'-c_2\beta)],
+\end{align*}
+and $\Xi$ is the part in the eight entries of $D_X$: for $(j,k)=(3,4),(4,3)$ the sum of
+\begin{align*}
+&\bigl\{2c_1c_jc_2^2-\tfrac{c_1q}{pc_j}(3+c_2^2+s_k^2+2c_j^2)\bigr\}(Y_{2k}^2+Y_{2'k'}^2)\\
+&\ -2\bigl\{\tfrac{s_j}{s_1}(s_2^2+s_k^2)+2s_1s_jc_2^2-\tfrac{2s_k}{s_2}-\tfrac1p[s_1s_k(s_2^2+s_k^2+2s_j^2)-2s_2s_j]\bigr\}Y_{2k}Y_{2'k'}
+\end{align*}
+and of the same expression with $c_1,s_1\leftrightarrow c_2,s_2$, $j\leftrightarrow k$ and $Y_{2k'},Y_{2'k}$ in place of $Y_{2k},Y_{2'k'}$.
+
+\subsection{The main inequality}
+Put $\ell=\Gamma+\frac15|q|$. \emph{Claim:} for every symmetric $Y$
+\begin{equation}\label{star}\Rem(Y)+\ell L\ \ge\ 0.595\,J\zeta_+^2+1.9\,C(\beta^2+\beta'^2)+7.9\,C(f^2+f'^2)+3.95\,C\zeta_-^2+0.76\,D_X,\qquad 3.9\le\ell\le4.09 .\end{equation}
+\emph{Sizes.} In the region $C\ge\cosh\frac32\cosh\frac{13}{10}>4.636$, $c_2>1.97$, $c_1/c_2\le e^{1/5}$, $e\le0.0201$, $C/p\le1.2821$, $\frac1p\le0.2766$, $2e\le J\le0.0402\,C$, $\frac Jp=\frac{s_1}{s_2}+\frac{s_2}{s_1}-2\le0.0514$, $|q|\le\sinh^2\frac1{10}\le0.01004$, $|s_3|+|s_4|\le\sinh\frac15<0.2014$, $S^2,R^2,g\le0.0406$, $1\le K\le1.0201$, and $D\le\frac14S^2R^2$. Because $t\le d$,
+\begin{equation}\label{S2}S^2=2(\cosh t-1)\cosh^2\tfrac{X_3-X_4}2\le2e\cosh^2\tfrac1{10}\le1.0123\,J/C .\end{equation}
+Also $\cosh t-1\ge0.495S^2$ and $\cosh(X_3-X_4)-1\ge0.495R^2$; $4q\le S^2$ if $q\ge0$, $4|q|\le R^2$ if $q<0$. All bounds below are worst at the smallest $C$.
+
+\emph{(i) $u,v,z$.} Insert $z^2=L+uv$. For both signs of $q$ one finds $a\ge2|q|(1+\frac1p)$ and
+\[a(u^2+v^2)+b\,uv-\Gamma z^2\ge2|q|(1+\tfrac1p)(u+v)^2+2|q|\rho\,uv-\Gamma L,\]
+with $\rho=\frac Jp+\frac{2g}p-4q$ for $q\ge0$ and $\rho=\frac Jp$ for $q<0$; so $-0.0402\le\rho\le0.0741$. Moreover $\Gamma=4+2R^2-4q-\frac{4q}p(3+J+g)$ for $q\ge0$ and $\Gamma=4+2g-\frac{4|q|}p$ for $q<0$, which gives the bounds on $\ell$.
+
+\emph{(ii) $n_0,n_1$.} By $2p-2C+e=-(2+e)$ the coefficients are: for $q\ge0$
+\begin{align*}
+N_0&=\Omega C(\cosh(X_3{-}X_4)-1)+R^2+\omega[1+K-q(1+e)]-\tfrac{q(4e+e^2)}p-(1+\tfrac ep)qD\ \ge\ 7.9\,\tfrac qp,\\
+N_1&=\Omega C(\cosh t-1)-S^2+\tfrac{qe(2+e)}p+\omega q(1+e)-\omega(1+K)-qD-\tfrac{2+e}pq(2+D)\ \ge\ 0.58\,CS^2,
+\end{align*}
+where $1+K-q(1+e)\ge2-qe$ was used in the first line, and the losses in the second line are $\le(1+0.559+0.280)S^2$ against $0.984\,CS^2$; for $q<0$
+\begin{align*}
+N_0&=2C(\cosh(X_3{-}X_4)-1)+g+|q|\bigl[\tfrac{e(2+e)}p+(1+\tfrac ep)(2+D)\bigr]\ \ge\ 3.9\,C|q|,\\
+N_1&=2C(\cosh t-1)-S^2+|q|\tfrac{4-e^2}p+\tfrac{C+1}p|q|D\ \ge\ 0.58\,CS^2+3.99\tfrac{|q|}p .
+\end{align*}
+
+\emph{(iii)} $Z_+\ge1.19J$: $2-\frac2p\ge1.446$, and for $q>0$ the losses are $4\omega\le\frac{4S^2}p\le0.242J$ and $\omega J\le0.0112J$, while $\omega R^2\le\frac{2R^2}p$. $Z_-\ge7.9C$ and $E_+\ge7.9C$, since $8p+8=8C-8e$, $8e\le0.161$ and the other negative terms are $\le0.28$, together less than $0.1C$. $E_-\ge0$: with $g=S^2-2q$, and $4q\le S^2$ for $q>0$, the negative terms are $\le3.9S^2$, and $2(\cosh t-1)(2p+J+2)\ge0.99\cdot2CS^2$. The form in $\beta,\beta'$ is $\ge1.97C(\beta^2+\beta'^2)$: half the coefficient of $\beta\beta'$ is at most $0.0152\,C$, and at most $0.0101\,C$ for $q\ge0$. The form in $f,f'$ is $\ge7.9C(f^2+f'^2)$: the terms $\Omega Cg$ and $\Omega pg$ differ only by $\Omega(1+e)g$, and there remains at least $8C-20C\max(q,0)/p-0.03$.
+
+\emph{(iv) $\Xi\ge0.76D_X$.} Compare with the leading diagonal entries $2c_1c_jc_2^2$ and $2c_2c_kc_1^2$. The terms without $\frac1p$ off the diagonal are $\le\tanh|X_j|\coth2X_1+\frac{|s_k|}{s_2c_2C}$, resp.\ $\tanh|X_k|\coth2X_2+\frac{|s_j|}{s_1c_1C}$, times these (use $\tanh x+1/\sinh2x=\coth2x$), so $\le0.20$; the terms with $\frac1p$ are $\le0.032$.
+
+\emph{(v) $\Pi$.} We use $(c_1+c_2)^2\le4.0402C$, $(c_1-c_2)^2\le J$ and $2xx'\le x^2+x'^2$. The product with $n_0$ is paid by $\frac14N_0n_0^2$ and at most $\frac{q^2}{p^2}\frac{4.0402C}{N_0}(u+v)^2$, which is $\le0.512\frac Cp\,q(u+v)^2$ for $q>0$ and $\le0.08|q|(u+v)^2$ for $q<0$. The product with $n_1$ is paid by $\frac14N_1n_1^2$ and $\frac{q^2}{p^2}\frac J{N_1}(u-v)^2$, which is $\le0.0014\,q(u-v)^2$ for $q>0$ (use $S^2\ge4q$) and $\le0.0129|q|(u-v)^2$ for $q<0$. The products with $\beta,\beta'$ are paid by $0.07C(\beta^2+\beta'^2)$ and $10^{-5}|q|(u^2+v^2)$.
+
+\emph{(vi) Sum on $u,v$.} We have $2(1+\frac1p)-0.512\frac Cp\ge1.48$ for $q>0$ and $2(1+\frac1p)-0.08\ge1.48$ for $q<0$. With $\frac15|q|L\ge-\frac15|q|uv$ it remains to see that
+\[1.48(u+v)^2+2\rho\,uv-\theta'(u-v)^2-10^{-5}(u^2+v^2)-\tfrac15uv\ge0,\]
+where $\theta'=0.0014$, $-0.0402\le\rho\le0.0741$ for $q>0$ and $\theta'=0.0129$, $0\le\rho\le0.0515$ for $q<0$. Write $(u-v)^2=(u+v)^2-4uv$ and $u^2+v^2=(u+v)^2-2uv$. The coefficient of $(u+v)^2$ becomes $\ge1.46$. If $uv<0$, the coefficient of $|uv|$ is $\ge0.2-0.155>0$. If $uv\ge0$, use $(u+v)^2\ge4uv$. This proves (\ref{star}).\qed
+
+\emph{Consequence.} Let $\la>0$. Then $\Rem\le-4\la$, and (\ref{star}) gives
+\begin{equation}\label{star2}4\la+0.595J\zeta_+^2+1.9C(\beta^2+\beta'^2)+7.9C(f^2+f'^2)+3.95C\zeta_-^2+0.76D_X\le4.09L .\end{equation}
+In particular $L>0$.
+
+\subsection{The rows $2$ and $2'$ of $GY=\la\mathbf1$}
+From Proposition~\ref{pot}, with $h=C+1-e+\frac12(J+g)\ge C+1$ and $\varphi=\frac12[(s_1+s_2)S\zeta_+-(s_1-s_2)R\zeta_-]$,
+\[G_{22}=CKu-(1+pq)v-x,\quad G_{2'2'}=CKv-(1+pq)u-x',\quad G_{22'}=hz-\varphi,\]
+$x=c_1c_4Y_{33}+c_1c_3Y_{44}+c_2c_3Y_{3'3'}+c_2c_4Y_{4'4'}$, and $x'$ is $x$ with $3\leftrightarrow3'$, $4\leftrightarrow4'$. Let $W=\sum_\mu G_{2\mu}Y_{2\mu}$, $W'=\sum_\mu G_{2'\mu}Y_{2'\mu}$, $E=\sum_\mu G_{2\mu}Y_{2'\mu}$, $E'=\sum_\mu G_{2'\mu}Y_{2\mu}$, $\mu\in\{3,4,3',4'\}$. Then $uG_{22}+zG_{22'}+W=\la=vG_{2'2'}+zG_{22'}+W'$ and $zG_{22}+vG_{22'}+E=0=zG_{2'2'}+uG_{22'}+E'$, hence
+\begin{equation}\label{rows}L\,G_{22'}=z(\la-W)+uE,\qquad L\,G_{22'}=z(\la-W')+vE' .\end{equation}
+\emph{The terms $W$, $E$.} For $(j,k)=(3,4),(4,3)$
+\[G_{2k}=\tfrac12c_1c_j(3+c_2^2+s_k^2)Y_{2k}-\tfrac12\tau Y_{2'k'},\quad\tau=s_1s_j(s_2^2+s_k^2)-2s_2s_k,\quad|\tau|\le0.2014\,c_1c_2^2,\]
+the same with $2k\leftrightarrow2'k'$, and the same with $c_1,s_1\leftrightarrow c_2,s_2$, $j\leftrightarrow k$ for $Y_{2k'},Y_{2'k}$. Completing squares, $W,W'\ge-0.0026D_X$; so $\la-W,\la-W'\le\frac{4.09}4L\le1.0225L$ by (\ref{star2}). In $E$ and $E'$ every entry occurs in two products. With $2|xx'|\sqrt{\alpha\alpha'}\le\alpha x^2+\alpha'x'^2$ and the weights of $D_X$ the first kind costs $\le0.2168$ and the second $\le0.0507$, so $|E|,|E'|\le0.2675D_X\le1.44L$.
+
+\emph{The term $\varphi$.} By (\ref{star2}), (\ref{S2}) and $(s_1+s_2)^2=J+4p\le4.0402C-4$,
+\[\tfrac14(s_1+s_2)^2S^2\zeta_+^2\le\tfrac14(4.0402-\tfrac4C)\cdot1.0123\cdot\tfrac{4.09}{0.595}L,\qquad\tfrac14(s_1-s_2)^2R^2\zeta_-^2\le0.00043L .\]
+(If $d=0$, then $J=S=0$ and the first term is $0$.) The functions $(4.0402-\frac4C)/C$ and $(4.0402-\frac4C)/C^2$ decrease for $C\ge4.636$. So $|\varphi|\le0.515\,(C-0.0225)\sqrt L$ and $\varphi^2\le1.22\,(C-0.0225)L$.
+
+\emph{The size of $z$.} Insert $G_{22'}=hz-\varphi$ in (\ref{rows}): $z(hL-\la+W)=\varphi L+uE$, and $hL-\la+W\ge(C-0.0225)L$; the same with $v,E',W'$. So
+\begin{equation}\label{zz}|z|\le0.515\sqrt L+0.3125\min(|u|,|v|).\end{equation}
+\emph{Case $uv\ge0$.} Then $0<L\le z^2$ and $\min(|u|,|v|)\le\sqrt{uv}\le|z|$, so $|z|\le0.83|z|$, a contradiction.
+
+\emph{Case $uv<0$.} The exchange $2,3,4\leftrightarrow2',3',4'$ is a symmetry of $V$ and of all relations above. So let $u>0>v$. Now $L=z^2+u|v|$ and $\min(u,|v|)\le\sqrt{u|v|}=\sqrt{L-z^2}$. For $|z|=0.73\sqrt L$ the right side of (\ref{zz}) is $<0.73\sqrt L$, and it decreases in $|z|$; so $|z|<0.73\sqrt L$ and $L\le2.15\,u|v|$. Next
+\[uG_{22}=\la-W-hz^2+z\varphi\le1.0225\,u|v|+\frac{\varphi^2}{4(C-0.0225)}\le(1.0225+0.305\cdot2.15)\,u|v|\le1.68\,u|v|,\]
+and in the same way $vG_{2'2'}\le1.68u|v|$. So $G_{22}\le1.68|v|$, $G_{2'2'}\ge-1.68u$. As $K\ge1$ and $pq\ge-0.0101C$,
+\[x\ge Cu-(0.68+0.0101C)|v|,\qquad-x'\ge C|v|-(0.68+0.0101C)u .\]
+With $\bar c=\frac12(c_3+c_4)$, $\hat c=\frac12(c_3-c_4)\in[0,0.01004]$, $A'=Y_{3'3'}+Y_{4'4'}$ one has
+\[c_2x-c_1x'=-\bar c\,(c_1^2-c_2^2)A'+\hat c\,[(c_1^2+c_2^2)\beta'-2C\beta],\]
+and by (\ref{star2}) and $\sqrt L\le0.7332(u+|v|)$ the last term is $\le0.0145\,C(u+|v|)$ in absolute value. Hence
+\[\bar c\,(c_1^2-c_2^2)(-A')\ge\bigl[c_1C-c_2(0.68+0.0101C)-0.0145C\bigr]|v|+\bigl[c_2C-c_1(0.68+0.0101C)-0.0145C\bigr]u>0 .\]
+If $d=0$ the left side is $0$, a contradiction. If $d>0$, then $c_1^2-c_2^2=\sinh d\,\sinh(X_1+X_2)\le0.4027C$ and $\bar c\le1.0101$, and dividing gives
+\begin{equation}\label{A}-A'\ge3.8\,(u+|v|).\end{equation}
+
+\subsection{The signature}
+Consider $Y$ on the span of the axes $2',3',4'$. The entry at $2'2'$ is $v<0$. The block on $3',4'$ has eigenvalues $\le\frac12(A'+\Delta')$, $\Delta'^2=\beta'^2+4f'^2\le\frac{4.09}{1.9}\frac LC\le u|v|$, so $\Delta'\le0.5(u+|v|)$. The entries that couple $2'$ with $3',4'$ satisfy $x^2:=Y_{2'3'}^2+Y_{2'4'}^2\le\frac{4.09L}{0.76\cdot2Cc_2}\le0.64\,u|v|$. The restriction is negative definite if $\frac12(A'+\Delta')+x^2/|v|<0$, and
+\[\Delta'+2x^2/|v|\le1.78u+0.5|v|<3.8(u+|v|)\le-A' .\]
+So $Y$ has at least three negative eigenvalues. The matrix $-Y$ satisfies (\ref{crit}) at the same $X$ with the same $\la$, so it has at least three negative eigenvalues too. This proves Theorem~\ref{ray}.\qed
+
+\section{The covering}\label{cover}
+By Lemma~\ref{coord} it remains to exclude the points of the chamber with $X_1\le4$ that are not covered by Proposition~\ref{M}, Proposition~\ref{large} or Theorem~\ref{ray}.
+
+\emph{Boxes.} The range $[0,X_{\max}]^3\times[-X_{\max},X_{\max}]$ is cut into boxes of side $\frac12$, and boxes are halved in one direction where needed. All corners are exact binary fractions $\frac n{2^m}$, and neighbours share the same wall. Boxes without inner point of the chamber are left out. Nothing is lost by this: the part of the chamber with $X_1$ in the given range is convex with inner points, and the boxes used are finitely many closed sets that contain all its inner points, hence also its closure. The two ranges $X_1\le2$ and $2\le X_1\le4$ share the wall $X_1=2$. A box is \emph{closed} in one of these ways:
+\begin{itemize}\itemsep0pt
+\item its part in the chamber lies in the region of Proposition~\ref{M}, Proposition~\ref{large} or Theorem~\ref{ray}. For the last one the program uses three smaller regions: $2\le X_1\le4$, $X_1-X_2\le\frac15$, $X_4\ge0$ and a lower bound on $X_3+X_4$; $\frac32\le X_1\le\frac52$, $X_1-X_2\le\frac15$, $0\le X_4\le X_3\le\frac1{10}$ with $X_1\le2$ or $X_1-X_2\ge\frac1{50}$; and $2\le X_1\le4$, $X_1-X_2\le\frac1{50}$, $X_3\le\frac1{50}$. All three lie in the region of Theorem~\ref{ray}, because $X_3+X_4\le X_1-X_2$ in the chamber;
+\item one record (S): numbers $w_l$ and $\hat m_1,\dots,\hat m_6$ such that with $m=(\hat m_1+\hat m_5\coth X_1,\,\hat m_2+\hat m_6\coth X_2,\,\hat m_3,\,\hat m_4)$ the form in Lemma~\ref{Sl} is positive definite at every point of the box ($\hat m_5=\hat m_6=0$ in $8609$ of the $12295$ records). This settles both theories;
+\item two records, one for $k=1$ and one for $k=2$, each of type (E) (Proposition~\ref{one}, with the splits free or in the ray form) or of type (G) (Lemma~\ref{G}), valid on the whole part of the box in the chamber.
+\end{itemize}
+\emph{How a record is found} does not matter for the proof. A first program (floating point, semidefinite solvers) proposes the numbers. They are constants on the box; for (E) the constants are $\kappa c_1$, $\eta/\kappa$, $\zeta_l$, $\gamma_l$, $o_l$, and $\beta_l,\nu_l$ are given by constants times $\Phi/s_1$, $Z$ added to the values in Lemma~\ref{rayform}.
+
+\emph{How a record is decided.} The second program, \texttt{check5.py}, uses nothing of the first one. (The search calls it to find the boxes that are still open.) It uses exact fractions and ball arithmetic (Arb in FLINT \cite{Flint}).
+\begin{itemize}\itemsep0pt
+\item (S) and (G): the coefficients are polynomials in $e^{\pm X_r}$, for records with $\coth$ after multiplication by $s_1s_2>0$. After $e^{X_r}=e^{x_r}+(e^{x_r'}-e^{x_r})t_r$ on $[x_r,x'_r]$ and multiplication by a positive monomial the form is a polynomial in $t\in[0,1]^4$ with matrix coefficients. If all its Bernstein coefficients are positive definite (tested by $LDL^t$ decomposition with $128$ bits), the form is positive definite on the box, since it is a convex combination of them. If the test fails, the box is halved and tested again.
+\item (E): each inequality of Proposition~\ref{one} and Lemma~\ref{rayform} is bounded below on the box by its value at the centre and an enclosure of its gradient, or by direct enclosure, with halving as before.
+\item The covering: starting from the boxes of side $\frac12$ the program walks through the tree of halvings and requires that every box at an end of the tree is closed. It returns an error if one box is missing.
+\end{itemize}
+\begin{proposition}\label{comp}The tree of boxes for $X_1\le2$ and the tree for $2\le X_1\le4$ are complete. The number of closed boxes is
+\begin{center}\small\begin{tabular}{l|rrrr|rrr|r}
+range&(S)&(E),(E)&(E),(G)&(G),(G)&Prop.~\ref{M}&Prop.~\ref{large}&Thm.~\ref{ray}&halvings\\\hline
+$X_1\le2$&476&782&334&75&4&0&29&2344\\
+$2\le X_1\le4$&11819&4772&389&85&0&108&2556&25775
+\end{tabular}\end{center}
+In the column (E),(G) the first letter is for $\so(5,1)$, the second for $\so(4,2)$. The smallest side of a box is $2^{-13}$.\end{proposition}
+The proof is the run of \texttt{check5.py} on the $1667+17065=18\,732$ boxes with records. The records are stored in the repository. Theorem~\ref{main} follows from Propositions \ref{M}, \ref{large}, \ref{comp}, Theorem~\ref{ray}, and Lemmas \ref{real}, \ref{coord}, \ref{Sl}, \ref{G}.
+
+\emph{Controls.} (1) With one record removed the program reports one missing box and an error. (2) With the first two of the three regions of Theorem~\ref{ray} switched off, more boxes are missing, and each additional one lies in such a region. (3) Records that were damaged at random are refused. (4) The known critical points $Y=\diag(1,1,1,-1,-1,-1)$ at $X=0$, and $Y=\mathbf1$, $\sinh^2X_r=\frac12$, $X\parallel(1,1,1,-1)$, give the values $12$ and $-27$ of $V$ in the program, and a record (S) at $X=0$ is refused, as it must be because of the point with signature $(3,3)$.
+
+\section{Status and programs}\label{status}
+Theorem~\ref{main} rests on: the uniqueness of the embedding tensor \cite{Can5}, itself computer-assisted; the closed form of $V$ in Proposition~\ref{pot}, which two programs confirm numerically at random points; the proofs by hand in Sections \ref{certs} to \ref{nearray}; and the program \texttt{check5.py} with the library FLINT. The programs are:
+\begin{center}\small\begin{tabular}{l|p{11.2cm}}
+\texttt{check5.py}&decides the records and the covering (Proposition~\ref{comp})\\
+\texttt{check\_text.py}&tests the formulas of this paper at random points: $V$ against the table in \texttt{check5.py}; the identities behind (\ref{P}), (\ref{Nn}), (\ref{Mm}); all coefficients of $\Rem$; the equations of the rows $2,2'$; all constants of Section~\ref{nearray} at points of the region, often on its boundary; inequality (\ref{star}) as a form in all $21$ entries of $Y$ in ball arithmetic, with a control without the third and fourth multiplier, which fails\\
+\texttt{potential27.py}&the closed form of $V$ against its definition with $27\times27$ matrices\\
+\texttt{search/}&the first program, which proposed the records, and the test with damaged records
+\end{tabular}\end{center}
+Only \texttt{check5.py} is a part of the proof. The others are tests at sample points. The paper is not peer reviewed and the proof is not formalized. Artificial intelligence was used for assistance. The author takes responsibility for the content. Repository: \url{https://github.com/arhancanli/quantavane-five-dimensional-supergravity-de-sitter}.
+
+\begin{thebibliography}{99}\small
+\bibitem{BFGP} N.~Bobev, T.~Fischbacher, F.~F.~Gautason, K.~Pilch, A cornucopia of AdS$_5$ vacua, JHEP 07 (2020) 240, arXiv:2003.03979.
+\bibitem{Can} A.~Canli, Maximal supergravity has no de Sitter critical points in six or more dimensions, preprint, 2026, \url{https://github.com/arhancanli/quantavane-maximal-supergravity-no-de-sitter}.
+\bibitem{Can5} A.~Canli, Maximal supergravity in five dimensions: non-zero vacuum energy only for five gauge algebras, preprint, version 1.1, 2026, \url{https://github.com/arhancanli/quantavane-five-dimensional-supergravity-vacua}.
+\bibitem{CM} N.~Cribiori, C.~Montella, Quantum gravity constraints on scale separation and de Sitter in five dimensions, arXiv:2303.04162.
+\bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B859 (2012) 70, arXiv:1112.3345.
+\bibitem{DIP} G.~Dall'Agata, G.~Inverso, D.~Partipilo, Old and new vacua of 5D maximal supergravity, JHEP 04 (2021) 039, arXiv:2101.04149.
+\bibitem{Flint} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
+\bibitem{GRW85} M.~G\"unaydin, L.~J.~Romans, N.~P.~Warner, Gauged $N=8$ supergravity in five dimensions, Phys.\ Lett.\ B154 (1985) 268.
+\bibitem{GRW86} M.~G\"unaydin, L.~J.~Romans, N.~P.~Warner, Compact and non-compact gauged supergravity theories in five dimensions, Nucl.\ Phys.\ B272 (1986) 598.
+\bibitem{HW} C.~M.~Hull, N.~P.~Warner, The potentials of the gauged $N=8$ supergravity theories, Nucl.\ Phys.\ B253 (1985) 675.
+\bibitem{KMR} C.~Krishnan, V.~Mohan, S.~Ray, Machine learning $N=8$, $D=5$ gauged supergravity, arXiv:2002.12927.
+\bibitem{dWST5} B.~de~Wit, H.~Samtleben, M.~Trigiante, The maximal $D=5$ supergravities, Nucl.\ Phys.\ B716 (2005) 215, arXiv:hep-th/0412173.
+\end{thebibliography}
+\end{document}
