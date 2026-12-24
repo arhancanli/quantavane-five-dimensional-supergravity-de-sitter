@@ -37,17 +37,18 @@ This tests every stored certificate again in ball arithmetic and exact fractions
 
 | Path | What it is |
 |---|---|
-| `programs/check5.py` | decides the certificates and the covering; the only program that is a part of the proof |
+| `programs/check5.py` | decides the certificates and the covering; a part of the proof |
+| `programs/exact27.py` | the closed form of the potential against its definition, all coefficients in exact fractions; a part of the proof |
 | `programs/repeat.sh` | the whole decision from the stored records, with controls |
 | `programs/check_text.py` | tests the formulas and constants of the paper at sample points |
-| `programs/potential27.py` | the closed form of the potential against its definition |
+| `programs/potential27.py` | the same comparison at a random point in floating point |
 | `programs/search/` | the programs that found the certificates; not needed for the proof |
 | `records/` | the certificates that the covering uses (4.6 MB) |
 
 All records of the search (about 27 MB, more than the covering needs) are attached to the release.
 
 ## Status
-Not peer reviewed. The proof is not formalized in a proof assistant. It rests on the paper on the five gauge algebras, on proofs by hand, on a closed form of the potential that was compared with the definition numerically, and on `check5.py` with the library FLINT. Artificial intelligence was used for assistance. The author takes responsibility for the content. Contact: arhan@quantavane.com
+Not peer reviewed. The proof is not formalized in a proof assistant. It rests on the paper on the five gauge algebras, on proofs by hand, on a closed form of the potential that `exact27.py` compares with the definition in exact fractions, and on `check5.py` with the library FLINT. Artificial intelligence was used for assistance. The author takes responsibility for the content. Contact: arhan@quantavane.com
 
 ## Licence
 Copyright (c) 2026 Arhan Canli (Quantavane). Text and records: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).

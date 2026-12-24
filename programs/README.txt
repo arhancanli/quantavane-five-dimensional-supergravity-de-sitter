@@ -1,14 +1,16 @@
 Programs for "Maximal supergravity in five dimensions with gauge algebra so(5,1) or so(4,2): no de Sitter critical point with bounded
 three-form scalars".  Python 3.12, numpy 2.5.4, python-flint 0.9.0.
 
-check5.py        decides.  The only program that is a part of the proof.  Exact fractions and ball arithmetic.
+check5.py        decides.  A part of the proof.  Exact fractions and ball arithmetic.
                  certs DIR OUT SECONDS       tests every record of DIR/closed_*.jsonl and writes the keys of the valid ones
                  cover RANGE RAY DIR VDIR    do the valid boxes, together with the regions proved by hand, fill the range?  Exit code 0 only if yes
                  off RANGE RAY DIR VDIR      control: the same without the regions T and U of the theorem near the ray
                  test                        its own tests
 repeat.sh        repeats the whole decision from ../records (about 15 minutes on one core)
 check_text.py    tests the main formulas of the paper and the constants near the ray at sample points (about two minutes); not a part of the proof
-potential27.py   the closed form of the potential against its definition with 27 x 27 matrices, at a random point; not a part of the proof
+exact27.py       the closed form of the potential against its definition with 27 x 27 matrices, all coefficients in exact fractions; then the table of
+                 check5.py against the closed form.  A part of the proof (about a second)
+potential27.py   the same comparison at a random point in floating point, written separately; not a part of the proof
 search/          the programs that found the records (floating point; they also need scipy, cvxpy, clarabel).  Not needed for the decision.
                  They import check5.py: use PYTHONPATH=.. .  cross5.py compares the two programs and damages records on purpose.
 

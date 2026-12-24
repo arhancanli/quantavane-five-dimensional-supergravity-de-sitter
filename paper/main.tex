@@ -60,7 +60,7 @@ F_2&=\textstyle\sum_iz_i^2+\sum_l[c_ic_j(d_l^2+e_l^2)-2s_is_jd_le_l],\\
 F_0&=\textstyle(4+N')\sum_iz_i^2-2\sum_iy_iy_i'+\sum_l\bigl[c_ic_j(4+s_l^2)(d_l^2+e_l^2)-2s_is_js_l^2d_le_l\\
 &\qquad\textstyle-2c_ic_j(y_iy_j'+y_jy_i')-4s_is_j(z_iz_j-a_la_l')\bigr].
 \end{align*}\end{proposition}
-This is a finite computation: insert $\exp(-\frac12\sum X_rt_r)$ and $Y$ in $V=\frac1{30}M^{MN}\bigl(5\tr\Theta_M\Theta_N+\tr\Theta_MM^{-1}\Theta_N^tM\bigr)$ \cite{dWST5}. We did it with two separate programs; one of them is in the repository. The formula was then compared with the definition, with $27\times27$ matrices and random $X$, $Y$; the two agree up to rounding ($10^{-13}$), up to reflections of the six axes, which change $Y$ by an orthogonal matrix, and up to the signs of the $t_r$. That the signs fit to (\ref{chamber}) is seen at $Y=\mathbf1$: from $\prod c_r-\prod s_r=\frac14\sum_a\cosh2\eta_a$ we get $V_X(\mathbf1)=\frac32\sum_a\cosh2\eta_a-2\sum_{a<b}[\cosh(\eta_a+\eta_b)+\cosh(\eta_a-\eta_b)]-6$, which is invariant under the Weyl group, as it must be. We have no symbolic comparison, and we say so in Section~\ref{status}. Two more checks: at $X=0$ one gets the known form $V=2\tr Y^2-(\tr Y)^2$; at $Y=\mathbf1$, $X=x(1,1,1,-1)$ one gets $V=12\sinh^4x-12\sinh^2x-24$, with a critical point at $\sinh^2x=\frac12$, $V=-27$. The quotient $27/24=9/8$ is the known value for the $SU(3)$ point of the $SO(6)$ theory.
+This is a finite computation: insert $\exp(-\frac12\sum X_rt_r)$ and $Y$ in $V=\frac1{30}M^{MN}\bigl(5\tr\Theta_M\Theta_N+\tr\Theta_MM^{-1}\Theta_N^tM\bigr)$ \cite{dWST5}. We did it with two separate programs; one of them is in the repository. The program \texttt{exact27.py} then compares the formula with the definition without rounding. The four $27\times27$ matrices $t_r$ have a common orthogonal eigenbasis with integer entries. In this basis both sides are finite sums $\sum_ke^{k\cdot X}q_k(Y)$ with rational quadratic forms $q_k$, for $145$ exponents $k\in\mathbb Z^4$, and all coefficients agree, up to reflections of the six axes, which change $Y$ by an orthogonal matrix, and up to the signs of the $t_r$. That the signs fit to (\ref{chamber}) is seen at $Y=\mathbf1$: from $\prod c_r-\prod s_r=\frac14\sum_a\cosh2\eta_a$ we get $V_X(\mathbf1)=\frac32\sum_a\cosh2\eta_a-2\sum_{a<b}[\cosh(\eta_a+\eta_b)+\cosh(\eta_a-\eta_b)]-6$, which is invariant under the Weyl group, as it must be. The same program shows that the table of $V$ used in \texttt{check5.py} is equal to the formula. Two more checks: at $X=0$ one gets the known form $V=2\tr Y^2-(\tr Y)^2$; at $Y=\mathbf1$, $X=x(1,1,1,-1)$ one gets $V=12\sinh^4x-12\sinh^2x-24$, with a critical point at $\sinh^2x=\frac12$, $V=-27$. The quotient $27/24=9/8$ is the known value for the $SU(3)$ point of the $SO(6)$ theory.
 
 \subsection{The equations}
 Let $Q=Q_X$ be the symmetric bilinear form with $Q(Y,Y)=V_X(Y)$, and $G$ the symmetric matrix with $Q(Y,Z)=\tr GZ$ for all symmetric $Z$. Let $V_r=\partial V_X/\partial X_r$ at fixed $Y$. At a critical point $V_1=\dots=V_4=0$ and $Q(Y,\xi Y+Y\xi^t)=2\tr(YG\xi)=0$ for all $\xi\in\slv(6)$. So
@@ -150,11 +150,13 @@ where $[\ldots]$ is the expression between the bars in $\alpha_l'$. This is $\ge
 \emph{Proof of (\ref{Mm}).} Both sides are bilinear, so we may take $\mathsf P=pp^t$, $\mathsf N=nn^t$, $p=(x,x')\perp n=(m,m')$, all vectors in $\R^3$. Put $f_i=x_im_i$, $f_i'=x_i'm_i'$, $v_i=x_im_i'$, $w_i=x_i'm_i$, and for $l$: $I_1=x_im_j$, $I_2=x_jm_i$, $J_1=x'_im'_j$, $J_2=x'_jm'_i$, $L_1=x_im'_j$, $L_2=x_jm'_i$, $R_1=x'_im_j$, $R_2=x'_jm_i$. Then $-\frac1{c_1}\D(\mathsf P,\mathsf N)-\kappa Q(\mathsf P,\mathsf N)$ equals
 \begin{align*}
 &\textstyle-P(1+\kappa c_1)\sum(f_i^2+f_i'^2)-[2c_1+\kappa(2+N)]\sum f_if'_i+\chi\vp\sum(v_i^2+w_i^2)+\kappa\sum(v_i-w_i)^2\\
-&\textstyle+\sum_l\bigl\{c_l(1+\kappa c_1)[(I_1-I_2)^2+(J_1-J_2)^2]+2\chi s_l(I_1-I_2)(J_1-J_2)-M'_l(f_if_j+f'_if'_j)-M_l(f_if_j'+f_jf_i')\\
+&\textstyle+\sum_l\bigl\{c_l(1+\kappa c_1)[(I_1-I_2)^2+(J_1-J_2)^2]+2\chi s_l(I_1-I_2)(J_1-J_2)\\
+&\quad-M'_l(f_if_j+f'_if'_j)-M_l(f_if_j'+f_jf_i')\\
 &\quad+\mu_l(v_iv_j+w_iw_j)+2\tau_l(v_iw_j+v_jw_i)+\kappa c_ic_j[(L_1-R_2)^2+(L_2-R_1)^2]-2\kappa s_is_j(L_1-R_2)(L_2-R_1)\bigr\}.
 \end{align*}
 The right side of (\ref{Mm}), divided by $2c_1$, is $-\sum_l\frac{2r_l}{c_1}(f_if'_j+f_jf_i')$. Bringing it to the left changes $M_l$ into $\tilde M_l=M_l-2r_l/c_1=M_l'+\gamma_l-\zeta_l+2o_l\delta$. We use the products
-\[f_if_j=I_1I_2,\ f_i'f_j'=J_1J_2,\ v_iv_j=L_1L_2,\ w_iw_j=R_1R_2,\ v_iw_j=I_1J_2,\ v_jw_i=I_2J_1,\ f_if_j'=L_1R_2,\ f_jf'_i=L_2R_1,\ f_if_i'=v_iw_i\]
+\begin{gather*}f_if_j=I_1I_2,\quad f_i'f_j'=J_1J_2,\quad v_iv_j=L_1L_2,\quad w_iw_j=R_1R_2,\quad v_iw_j=I_1J_2,\\
+v_jw_i=I_2J_1,\quad f_if_j'=L_1R_2,\quad f_jf'_i=L_2R_1,\quad f_if_i'=v_iw_i\end{gather*}
 to add zero three times, $\gamma_l(I_1I_2+J_1J_2-f_if_j-f_i'f_j')$, $\zeta_l(L_1R_2+L_2R_1-f_if'_j-f_jf'_i)$ and $2\eta(v_iw_i-f_if'_i)$. The result is a sum of four parts.
 \begin{itemize}\itemsep0pt
 \item In $v,w$: $(\eta+\chi\vp)\sum(v_i^2+w_i^2)+(\kappa-\eta)\sum(v_i-w_i)^2\ge0$.
@@ -207,7 +209,8 @@ Since $c_l(c_i+c_j)-c_ic_j\ge1+2h_l-h_ih_j$, $s_l^2(1+c_ic_j)\le h_l(2+h_l)(1+c_
 \emph{Size of $\kappa$.} $s_lg_l\le\sinh(X_1-x)\sinh^2x<0.0688$ with $x=X_i+X_j$, and $s_lg_l/s_1$ is bounded by its bound at $X_1=\frac34$. So $\kappa\le0.0688\cdot1.5745/(2-0.0566)<0.0558$, $2\kappa c_1<0.145$, $b<1.145$, $s_1\chi=c_1+\kappa y<1.3325$, and (E6) holds.
 
 \emph{(E4).} The first three conditions are clear from the choice of $\kappa$. Since $c_1\ge c_l\cosh(X_i+X_j)$, $2\cosh(X_i+X_j)\cosh(X_i-X_j)=2+2g_l$ and $c_1^2+c_l^2\ge2c_1c_l$, we get $M_l-M'_l-2\tau_l\ge c_lg_l(1-\kappa c_1)\ge0.92g_l$, and $0.15\mu_l\le0.2g_l$; so $\gamma_l\pm2\tau_l\ge0$. With $x=X_1-X_l\ge X_i+X_j$,
-\[\gamma_l+2\tau_l\le2c_1\cosh x-2c_l+\kappa[(c_1^2+c_l^2)\cosh x-2c_1c_l]=2s_1\sinh x+\kappa\sinh x\tanh\tfrac x2\,[c_1^2+c_l^2+\cosh(X_1+X_l)-1],\]
+\begin{align*}\gamma_l+2\tau_l&\le2c_1\cosh x-2c_l+\kappa[(c_1^2+c_l^2)\cosh x-2c_1c_l]\\
+&=2s_1\sinh x+\kappa\sinh x\tanh\tfrac x2\,[c_1^2+c_l^2+\cosh(X_1+X_l)-1],\end{align*}
 which is $\le1.75\sinh x\le4\sinh x/s_1\le4\Lambda_l^\pm$.
 
 \emph{(E5).} The entries of $\delta\M1{o_l}$ off the diagonal are $0.575\mu_l$. Their sum in a row is $0.575\chi(s_i+s_j)(s_l^2+s_is_j)\le0.575\,s_1\chi\,\sigma<0.77\sigma$ for some $l$, since $(s_i+s_j)(s_l^2+s_is_j)\le\max(s_l,s_i+s_j)\,\sigma$. And $\delta=c_1-P+\frac\kappa2[(c_1-P)^2-\hat e]\ge\sigma$: we have $c_1-P\ge\sigma$, and $\hat e\le\sigma^2$ because all products $s_is_j$ are $\le\sinh^2\frac38<2$. For the second part we use (\ref{fplus}) directly: it is $\frac12\sum\omega_l(f_l^+)^2-\frac12\cdot0.85\sum\mu_lf_i^+f_j^+$. In (\ref{W}) $(2+h_l)(1+c_ic_j)\le2(2+y)$ and $h_ih_j=s_is_j\tanh\frac{X_i}2\tanh\frac{X_j}2\le0.035\,s_is_j$. So $\omega_l\ge\sigma-0.035\,[2c_1+\kappa(2+y)]\,\sigma\ge0.9\sigma$, while $0.85|\sum\mu_lf_i^+f_j^+|\le0.425\cdot1.3325\,\sigma\sum(f_i^+)^2\le0.57\sigma\sum(f_i^+)^2$.
@@ -227,7 +230,8 @@ and $1.7927\cdot0.5045<1$. (The first matrix needs this with $1$ in place of $\t
 \emph{(E4).} $\chi|\vp|\le c_1y+\kappa y^2\le1.239y\le\eta$, and $|\mu_l|\le2(c_1y+\kappa y^2)\le2.478y\le\zeta_l$; the third condition follows from $c_ic_j-|s_is_j|\ge1$ and $2.478y\le4\kappa-\zeta_l=3y$. Let $x=|X_i|+|X_j|$, $x'=\bigl||X_i|-|X_j|\bigr|$, so $2+g_l=1+\cosh x\cosh x'$, and $x\le2X_1-x'$. Then, with $c_l\le c_1$,
 \[M_l-M'_l-2|\tau_l|\ge-c_1[\cosh x'(\cosh x-1)-(\cosh x'-1)]-\kappa(\cosh x-1)(c_1^2\cosh x'-1).\]
 For $x=2X_1-x'$ both terms are smallest at $x'=0$. (For the second one: the logarithmic derivative of the product is $-\coth(X_1-\frac{x'}2)+c_1^2\sinh x'/(c_1^2\cosh x'-1)\le-\coth X_1+c_1^2s_1/(c_1^3-1)<0$.) So the right side is $\ge-2c_1y-2\kappa y^2\ge-2.478y$ and $\gamma_l\pm2\tau_l\ge0$. For the upper bound $\Lambda_l^\pm\ge\kappa$, so $4\kappa=6y$ is enough. By Lemma~\ref{facts}(a) $x\le X_1+|X_l|$, and
-\[\gamma_l+2|\tau_l|\le[(2c_1-c_l)\cosh(X_1+|X_l|)-c_l]+\kappa\cosh x\,(c_1^2+c_l^2-1-c_1c_l)+3y\le2c_1y+\kappa y\cosh1+3y<5.9y .\]
+\begin{align*}\gamma_l+2|\tau_l|&\le[(2c_1-c_l)\cosh(X_1+|X_l|)-c_l]+\kappa\cosh x\,(c_1^2+c_l^2-1-c_1c_l)+3y\\
+&\le2c_1y+\kappa y\cosh1+3y<5.9y .\end{align*}
 (The first bracket increases with $|X_l|$, because $c_1\tanh\frac{X_1+|X_l|}2\ge|s_l|$.)
 
 \emph{(E5).} $\delta=c_1-P+\kappa(2+\frac N2-c_1P)$ decreases when some $s_l^2\le y$ increases; so $\delta\ge-c_1y+\kappa c_1^2(1-y)>0$, because $\kappa/y=\frac32>1/(c_1(1-y))$, which is $\le1.218$. For the second part $\epsilon_i+\epsilon_j-\epsilon_l=\omega_l+\zeta_l-\kappa=\omega_l+\frac32y$. In (\ref{W}) use $P\le c_1^2c_l$, $h_ih_j\le(c_1-1)^2$ and $\hat e\le y^2+s_l^2(2y+y^2)$:
@@ -243,8 +247,8 @@ Let $d=X_1-X_2$ and $t=X_3+X_4$. By (\ref{chamber}) $0\le t\le d$. Put
 \[C=c_1c_2,\ K=c_3c_4,\ p=s_1s_2,\ q=s_3s_4,\ J=(s_1-s_2)^2,\ S=s_3+s_4,\ R=s_3-s_4,\ g=s_3^2+s_4^2,\]
 \[e=\cosh d-1,\ a_0=\tfrac{s_1}{s_2}+\tfrac{s_2}{s_1}=2+\tfrac Jp,\ D=\tfrac{(c_3-c_4)^2}K,\ \omega=\tfrac{4\max(q,0)}p,\ \Omega=2-\omega,\ K'=-\tfrac{q(2+D)}p .\]
 $q$ has the sign of $X_4$. We use $p=C-1-e$, $J=e(2C-e)$, $s_1^2+s_2^2=2p+J$, $g=S^2-2q=R^2+2q$, $K-q=\cosh(X_3-X_4)$, $K+q=\cosh t$, $c_3-c_4=SR/(c_3+c_4)$. For $Y$ let
-\[u=Y_{22},\ v=Y_{2'2'},\ z=Y_{22'},\ L=z^2-uv,\quad n_{0,1}=(Y_{33}+Y_{44})\pm(Y_{3'3'}+Y_{4'4'}),\quad\beta=Y_{33}-Y_{44},\ \beta'=Y_{3'3'}-Y_{4'4'},\]
-\[\zeta_\pm=Y_{33'}\pm Y_{44'},\quad\delta_\pm=Y_{34'}\pm Y_{43'},\quad f=Y_{34},\ f'=Y_{3'4'} .\]
+\[u=Y_{22},\quad v=Y_{2'2'},\quad z=Y_{22'},\quad L=z^2-uv,\quad n_{0,1}=(Y_{33}+Y_{44})\pm(Y_{3'3'}+Y_{4'4'}),\]
+\[\beta=Y_{33}-Y_{44},\quad\beta'=Y_{3'3'}-Y_{4'4'},\quad\zeta_\pm=Y_{33'}\pm Y_{44'},\quad\delta_\pm=Y_{34'}\pm Y_{43'},\quad f=Y_{34},\ f'=Y_{3'4'} .\]
 The other eight entries of $Y$ connect $\{2,2'\}$ with $\{3,4,3',4'\}$. Let
 \[D_X=\sum_{(j,k)=(3,4),(4,3)}\bigl[2c_1c_jc_2^2(Y_{2k}^2+Y_{2'k'}^2)+2c_2c_kc_1^2(Y_{2k'}^2+Y_{2'k}^2)\bigr].\]
 
@@ -262,9 +266,11 @@ a&=\omega CK+CK',\quad b=4+2g-2qa_0-2\omega(1+pq),\quad\Gamma=4+2g+\tfrac{4q}p-\
 N_0&=\Omega[C(\cosh(X_3{-}X_4)-1)+q(1+e)]+\omega(1+K)-qa_0+(C-1)K'+g,\\
 N_1&=\Omega[C(\cosh t-1)-q(1+e)]-\omega(1+K)+qa_0+(C+1)K'-g,\\
 Z_+&=2J(1-\tfrac1p)-\omega(4+J+R^2)+\tfrac{2R^2}p,\qquad Z_-=2J+8p+4+2a_0-\omega(4+J+4p+g+2q)-\tfrac{2S^2}p,\\
-E_-&=2J(1-\tfrac1p)+2(\cosh t-1)(2p{+}J{+}2)-\omega[4K+J+(\cosh t-1)(2p{+}J)]+K'(4{+}2p{+}J)-\tfrac{g(2p+J)}p,\\
+E_-&=2J(1-\tfrac1p)+2(\cosh t-1)(2p{+}J{+}2)-\omega[4K+J+(\cosh t-1)(2p{+}J)]\\
+&\quad+K'(4{+}2p{+}J)-\tfrac{g(2p+J)}p,\\
 E_+&=2(K{-}q)(2p{+}J{+}2)+4p+2a_0-\omega[K(4{+}2p{+}J)+2p-q(2p{+}J)]+K'(4{+}2p{+}J)+\tfrac{g(2p+J)}p,\\
-\Pi&=\tfrac q{2p}\bigl(\tfrac1{c_3}+\tfrac1{c_4}\bigr)[(c_1+c_2)(u+v)n_0+(c_1-c_2)(u-v)n_1]+\tfrac{q(c_3-c_4)}{pK}[u(c_1\beta-c_2\beta')+v(c_1\beta'-c_2\beta)],
+\Pi&=\tfrac q{2p}\bigl(\tfrac1{c_3}+\tfrac1{c_4}\bigr)[(c_1+c_2)(u+v)n_0+(c_1-c_2)(u-v)n_1]\\
+&\quad+\tfrac{q(c_3-c_4)}{pK}[u(c_1\beta-c_2\beta')+v(c_1\beta'-c_2\beta)],
 \end{align*}
 and $\Xi$ is the part in the eight entries of $D_X$: for $(j,k)=(3,4),(4,3)$ the sum of
 \begin{align*}
@@ -333,7 +339,8 @@ and in the same way $vG_{2'2'}\le1.68u|v|$. So $G_{22}\le1.68|v|$, $G_{2'2'}\ge-
 With $\bar c=\frac12(c_3+c_4)$, $\hat c=\frac12(c_3-c_4)\in[0,0.01004]$, $A'=Y_{3'3'}+Y_{4'4'}$ one has
 \[c_2x-c_1x'=-\bar c\,(c_1^2-c_2^2)A'+\hat c\,[(c_1^2+c_2^2)\beta'-2C\beta],\]
 and by (\ref{star2}) and $\sqrt L\le0.7332(u+|v|)$ the last term is $\le0.0145\,C(u+|v|)$ in absolute value. Hence
-\[\bar c\,(c_1^2-c_2^2)(-A')\ge\bigl[c_1C-c_2(0.68+0.0101C)-0.0145C\bigr]|v|+\bigl[c_2C-c_1(0.68+0.0101C)-0.0145C\bigr]u>0 .\]
+\begin{align*}\bar c\,(c_1^2-c_2^2)(-A')\ge{}&\bigl[c_1C-c_2(0.68+0.0101C)-0.0145C\bigr]|v|\\
+&+\bigl[c_2C-c_1(0.68+0.0101C)-0.0145C\bigr]u>0 .\end{align*}
 If $d=0$ the left side is $0$, a contradiction. If $d>0$, then $c_1^2-c_2^2=\sinh d\,\sinh(X_1+X_2)\le0.4027C$ and $\bar c\le1.0101$, and dividing gives
 \begin{equation}\label{A}-A'\ge3.8\,(u+|v|).\end{equation}
 
@@ -371,14 +378,15 @@ The proof is the run of \texttt{check5.py} on the $1667+17065=18\,732$ boxes wit
 \emph{Controls.} (1) With one record removed the program reports one missing box and an error. (2) With the first two of the three regions of Theorem~\ref{ray} switched off, more boxes are missing, and each additional one lies in such a region. (3) Records that were damaged at random are refused. (4) The known critical points $Y=\diag(1,1,1,-1,-1,-1)$ at $X=0$, and $Y=\mathbf1$, $\sinh^2X_r=\frac12$, $X\parallel(1,1,1,-1)$, give the values $12$ and $-27$ of $V$ in the program, and a record (S) at $X=0$ is refused, as it must be because of the point with signature $(3,3)$.
 
 \section{Status and programs}\label{status}
-Theorem~\ref{main} rests on: the uniqueness of the embedding tensor \cite{Can5}, itself computer-assisted; the closed form of $V$ in Proposition~\ref{pot}, which two programs confirm numerically at random points; the proofs by hand in Sections \ref{certs} to \ref{nearray}; and the program \texttt{check5.py} with the library FLINT. The programs are:
+Theorem~\ref{main} rests on: the uniqueness of the embedding tensor \cite{Can5}, itself computer-assisted; the closed form of $V$ in Proposition~\ref{pot}, which \texttt{exact27.py} compares with the definition in exact rational arithmetic; the proofs by hand in Sections \ref{certs} to \ref{nearray}; and the program \texttt{check5.py} with the library FLINT. The programs are:
 \begin{center}\small\begin{tabular}{l|p{11.2cm}}
 \texttt{check5.py}&decides the records and the covering (Proposition~\ref{comp})\\
 \texttt{check\_text.py}&tests the formulas of this paper at random points: $V$ against the table in \texttt{check5.py}; the identities behind (\ref{P}), (\ref{Nn}), (\ref{Mm}); all coefficients of $\Rem$; the equations of the rows $2,2'$; all constants of Section~\ref{nearray} at points of the region, often on its boundary; inequality (\ref{star}) as a form in all $21$ entries of $Y$ in ball arithmetic, with a control without the third and fourth multiplier, which fails\\
-\texttt{potential27.py}&the closed form of $V$ against its definition with $27\times27$ matrices\\
+\texttt{exact27.py}&the closed form of $V$ against its definition with $27\times27$ matrices, all coefficients in exact fractions, and the table in \texttt{check5.py} against the closed form; with a control\\
+\texttt{potential27.py}&the same comparison at a random point in floating point, written separately\\
 \texttt{search/}&the first program, which proposed the records, and the test with damaged records
 \end{tabular}\end{center}
-Only \texttt{check5.py} is a part of the proof. The others are tests at sample points. The paper is not peer reviewed and the proof is not formalized. Artificial intelligence was used for assistance. The author takes responsibility for the content. Repository: \url{https://github.com/arhancanli/quantavane-five-dimensional-supergravity-de-sitter}.
+Only \texttt{check5.py} and \texttt{exact27.py} are parts of the proof. The others are tests at sample points. The paper is not peer reviewed and the proof is not formalized. Artificial intelligence was used for assistance. The author takes responsibility for the content. Repository: \url{https://github.com/arhancanli/quantavane-five-dimensional-supergravity-de-sitter}.
 
 \begin{thebibliography}{99}\small
 \bibitem{BFGP} N.~Bobev, T.~Fischbacher, F.~F.~Gautason, K.~Pilch, A cornucopia of AdS$_5$ vacua, JHEP 07 (2020) 240, arXiv:2003.03979.
